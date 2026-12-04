@@ -15,9 +15,9 @@ LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作�
 | `SG-Auto` (`SG_Filter`) | 新加坡节点（排除提示/高倍率） | 新加坡自动优选，可供日常代理与 AI/流媒体切换 |
 | `US-Auto` (`US_Filter`) | 美国节点（排除提示/高倍率） | 美国自动优选，可供 AI、流媒体与 PayPal 切换 |
 | `UK-Auto` (`UK_Filter`) | 英国节点（排除提示/高倍率） | 英国自动优选，`BBC` 默认优先使用 |
-| `AI-Auto` (`AI_Filter`) | 排除港澳台、提示与高倍率行 | `AI`、`ChatGPT`、`Gemini`、`Claude` 与 `TikTok` 默认优先使用 |
+| `AI-Auto` (`AI_Filter`) | 仅限日/新/韩/美/英/德/加/澳/法/荷等主流 AI 可用国家（排除港澳台、俄罗斯等屏蔽区及提示/高倍率行） | `AI`、`ChatGPT`、`Gemini`、`Claude` 与 `TikTok` 默认优先使用 |
 
-`ALL_Filter` 默认为 `NameRegex, FilterKey = ".*"` 保留全部节点视图；`Auto_Filter`、`Fallback_Filter` 与各地区滤波器均排除「剩余 / 流量 / 到期 / 官网 / 倍率 / Traffic / Expire / Reset」等订阅提示行以及 `1.5x` 及以上、`\d+x`、`高倍` 等高倍率标识，避免自动测速误选高倍率节点；`AI_Filter` 在此基础上额外排除香港、台湾与澳门节点。Loon 的节点测速结果也不能直接证明流媒体、AI 或游戏服务可用，例如部分小机场若不含英国或台湾节点，需在对应策略组改选其他可用地区或节点。
+`ALL_Filter` 默认为 `NameRegex, FilterKey = ".*"` 保留全部节点视图；`Auto_Filter`、`Fallback_Filter` 与各地区滤波器均排除「剩余 / 流量 / 到期 / 官网 / 倍率 / Traffic / Expire / Reset」等订阅提示行以及 `1.5x` 及以上、`\d+x`、`高倍` 等高倍率标识，避免自动测速误选高倍率节点；`AI_Filter` 采用主流 AI 可用国家白名单（日本、新加坡、韩国、美国、英国、德国、加拿大、澳大利亚、法国、荷兰及瑞士/爱尔兰/北欧/意西等）并排除香港、台湾、澳门与俄罗斯等不支持地区，避免因俄罗斯等节点延迟较低而被自动选中。注意 Loon 的 `url-test`（`Auto`）应直接测速实体节点池（`Auto_Filter`），不应在 `url-test` 内再嵌套 `HK-Auto`、`JP-Auto` 等子 `url-test` 组；需要按国家单独固定或手动切换时，直接在 `Proxy`（`select` 组）或对应服务组选 `HK-Auto`～`UK-Auto` 即可。Loon 的节点测速结果也不能直接证明流媒体、AI 或游戏服务可用，例如部分小机场若不含英国或台湾节点，需在对应策略组改选其他可用地区或节点。
 
 ## 导入节点后建议设置
 

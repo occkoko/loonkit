@@ -16,7 +16,7 @@
 
 1. 添加自己的节点或远程订阅，确认 Loon 的节点列表不为空后直接开启代理即可使用：
    - `Proxy` 默认跟随 `Auto`（自动排除信息提示与高倍率节点后测速优选），并内建 `HK-Auto`、`TW-Auto`、`JP-Auto`、`SG-Auto`、`US-Auto`、`UK-Auto` 地区自动池。
-   - `AI` / `ChatGPT` / `Gemini` / `Claude` 与 `TikTok` 默认走 `AI-Auto`（自动避开香港、台湾与澳门节点）；`動畫瘋` 默认走 `TW-Auto`，`Abema` 默认走 `JP-Auto`，`BBC` 默认走 `UK-Auto`。
+   - `AI` / `ChatGPT` / `Gemini` / `Claude` 与 `TikTok` 默认走 `AI-Auto`（自动筛选日本、新加坡、韩国、美国、英国、德国等主流可用国家，避开港澳台与俄罗斯等受限区域）；`動畫瘋` 默认走 `TW-Auto`，`Abema` 默认走 `JP-Auto`，`BBC` 默认走 `UK-Auto`。
 2. 如有特定节点需求，再按[节点筛选与测速](./NODE_SELECTION.md)微调对应滤波器或策略组。
 
 ## 4. 首次验收

@@ -92,22 +92,32 @@ class PolicySelectionTests(unittest.TestCase):
             "Traffic Reset in 12 days", "Expire: 2026-12-31",
         ]
         hk_tw_mo_nodes = ["HK 01", "HK01", "🇭🇰 香港-BGP", "TW 02", "TW02", "台湾家宽", "🇹🇼 Taiwan", "MO 01", "澳门节点"]
-        non_hk_tw_nodes = [
-            "US 01", "US-Mobile 01", "Network-US 01", "Demo-JP 01",
-            "🇯🇵 日本 01", "SG 新加坡 01", "UK London", "Australia 01",
+        blocked_ai_nodes = [
+            "🇷🇺 俄罗斯 01", "俄罗斯 CN2", "RU Moscow", "莫斯科 02", "🇷🇺 俄罗斯-美国 01",
+            "🇧🇾 白俄罗斯 01", "🇮🇷 伊朗 01", "🇰🇵 朝鲜 01", "🇹🇷 土耳其 伊斯坦布尔",
+            "🇦🇷 阿根廷 01", "🇻🇳 越南 胡志明", "🇺🇦 乌克兰 基辅", "🇮🇳 印度 孟买",
+        ]
+        usable_ai_nodes = [
+            "US 01", "US-Mobile 01", "Network-US 01", "广美 IEPL 1x",
+            "Demo-JP 01", "🇯🇵 日本 01", "沪日 01",
+            "SG 新加坡 01", "广新 IEPL", "🇰🇷 韩国 首尔",
+            "UK London", "🇩🇪 德国 法兰克福", "🇨🇦 加拿大 多伦多", "Australia 01",
+            "🇫🇷 法国 巴黎", "🇳🇱 荷兰 阿姆斯特丹",
         ]
         self.assertIsNotNone(re.search(self.filters["HK_Filter"].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", ""), "香港 0.5x", re.IGNORECASE))
         for size in (1, 6, 120):
             nodes = [f"Airport-{(i % 3) + 1}-节点-{i}" for i in range(size)]
-            for name in ("ALL_Filter", "Auto_Filter", "Fallback_Filter", "AI_Filter"):
+            for name in ("ALL_Filter", "Auto_Filter", "Fallback_Filter"):
                 pattern = self.filters[name].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", "")
                 matched = [node for node in nodes if re.search(pattern, node, re.IGNORECASE)]
                 self.assertEqual(matched, nodes, (size, name))
                 if name != "ALL_Filter":
                     self.assertEqual([node for node in info_nodes if re.search(pattern, node, re.IGNORECASE)], [], name)
         ai_pattern = self.filters["AI_Filter"].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", "")
+        self.assertEqual([n for n in info_nodes if re.search(ai_pattern, n, re.IGNORECASE)], [])
         self.assertEqual([n for n in hk_tw_mo_nodes if re.search(ai_pattern, n, re.IGNORECASE)], [])
-        self.assertEqual([n for n in non_hk_tw_nodes if re.search(ai_pattern, n, re.IGNORECASE)], non_hk_tw_nodes)
+        self.assertEqual([n for n in blocked_ai_nodes if re.search(ai_pattern, n, re.IGNORECASE)], [])
+        self.assertEqual([n for n in usable_ai_nodes if re.search(ai_pattern, n, re.IGNORECASE)], usable_ai_nodes)
         region_checks = {
             "HK_Filter": ("🇭🇰 香港 01 [1x]", "HK01", "香港 [3x]"),
             "TW_Filter": ("🇹🇼 台湾 HINET", "TW02", "Network-US 01"),

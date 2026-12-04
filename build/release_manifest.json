@@ -2,9 +2,9 @@
   "schema_version": 2,
   "label": "v7.0.16",
   "profile_sha256": {
-    "LoonKit.lcf": "8a71f5ea6b9aaafb3180ff18c0c0904ae342bb30b2f927268d4bbc072dcd600e"
+    "LoonKit.lcf": "decc13340d9f61f7249af7fe2ffd35d02df4ffd10556bb084a86146d5838b4bf"
   },
-  "runtime_directives_sha256": "8e8a2fd5ffa3568b7d902c77a034296084c9cd7c32efb88e1ba32fd3894b638d",
+  "runtime_directives_sha256": "1d87d777a42a160ac08719b622fd2530ee3b5633c82bb668e11ba39208fed5e5",
   "remote_subscription_count": 44,
   "remote_rule_count": 196797,
   "runtime_rule_matcher_count": 196797,
