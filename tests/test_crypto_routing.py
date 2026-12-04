@@ -64,7 +64,7 @@ class CryptoRoutingTests(unittest.TestCase):
     def test_crypto_group_never_selects_direct_by_default(self):
         group, = (g for g in self.model["groups"] if g["name"] == "Crypto")
         self.assertEqual(group["type"], "select")
-        self.assertEqual(group["members"], ["Proxy", "Auto", "Fallback", "ALL_Filter"])
+        self.assertEqual(group["members"], ["Proxy", "Auto", "Fallback", "HK-Auto", "TW-Auto", "JP-Auto", "SG-Auto", "US-Auto", "UK-Auto", "ALL_Filter"])
         self.assertNotIn("DIRECT", group["members"])
 
     def test_remote_only_no_embedded_crypto_and_precedence(self):

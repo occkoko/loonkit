@@ -12,7 +12,7 @@ from release_engine import check, render
 from route_diagnostics import Router
 
 LOCAL_TRAE = ("DOMAIN,trae-api-sg.mchost.guru,AI", "DOMAIN,trae-api-us.mchost.guru,AI")
-DIRECT_GROUPS = ("Apple", "Microsoft", "Bilibili", "Speedtest", "Line")
+DIRECT_GROUPS = ("Apple", "Microsoft", "Bilibili", "Speedtest")
 
 
 class CurrentRoutingTests(unittest.TestCase):
@@ -27,8 +27,9 @@ class CurrentRoutingTests(unittest.TestCase):
         self.assertEqual(self.current.decode().splitlines()[0], "# LoonKit " + json.loads((ROOT / "build/release_spec.json").read_text())["stable_release_version"])
         group_section = self.current.decode().split("[Proxy Group]\n", 1)[1].split("\n[", 1)[0]
         for group in DIRECT_GROUPS:
-            if any(line.startswith(group + " =") for line in group_section.splitlines()):
-                self.assertIn(group + " = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,", group_section)
+            self.assertIn(group + " = select,DIRECT,Proxy,Auto,Fallback,", group_section)
+            self.assertIn(",ALL_Filter,", [line for line in group_section.splitlines() if line.startswith(group + " =")][0])
+        self.assertIn("Line = select,Proxy,Auto,Fallback,", group_section)
 
     def test_trae_routing_not_taken_by_tiktok_or_cn(self):
         local = [x.strip() for x in self.current.decode().split("[Rule]\n", 1)[1].split("\n[", 1)[0].splitlines() if x.strip()]
@@ -43,8 +44,13 @@ class CurrentRoutingTests(unittest.TestCase):
         self.assertEqual(self.router.match("anthropic.auth0.com")["predicted_policy"], "Claude")
         self.assertEqual(self.router.match("cdn.workos.com")["predicted_policy"], "ChatGPT")
         self.assertEqual(self.router.match("client-api.arkoselabs.com")["predicted_policy"], "ChatGPT")
-        for host in ("www.gov.cn", "www.12306.cn", "icbc.com.cn", "wps.cn", "wechat.com", "mmbiz.qpic.cn", "servicewechat.com"):
+        for host in ("www.gov.cn", "www.12306.cn", "icbc.com.cn", "wps.cn", "wechat.com", "mmbiz.qpic.cn", "servicewechat.com",
+                     "aliyundrive.com", "autonavi.com", "95555.com", "dingtalk.cn", "www.iqiyi.com", "www.youku.com", "www.mgtv.com"):
             self.assertEqual(self.router.match(host)["predicted_policy"], "DIRECT", host)
+        for host in ("manus.im", "midjourney.com", "lovable.dev", "v0.dev", "replit.com", "windsurf.com", "suno.com"):
+            self.assertEqual(self.router.match(host)["predicted_policy"], "AI", host)
+        for ad_host in ("api.iqiyi.com", "yk-ssp.ad.youku.com", "proxima.midjourney.com"):
+            self.assertEqual(self.router.match(ad_host)["predicted_policy"], "AdBlock", ad_host)
         for line in LOCAL_TRAE:
             self.assertLessEqual(local.count(line), 1)
 

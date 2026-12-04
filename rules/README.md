@@ -19,9 +19,10 @@ LoonKit 根据本地规则与远程规则，将请求交给对应策略组。生
 | 策略或行为 | 当前含义 |
 | --- | --- |
 | `Proxy`、`Auto`、`Fallback` | 决定策略最终使用的节点；筛选、测速与回退顺序见[节点选择](../docs/NODE_SELECTION.md)。 |
-| Apple、Microsoft、Bilibili、Line、Speedtest | 对应策略组默认优先 `DIRECT`，用户可按需改选。 |
+| Apple、Microsoft、Bilibili、Speedtest | 对应策略组默认优先 `DIRECT`，用户可按需改选；`Line` 默认优先 `Proxy` 并保留 `DIRECT` 备选。 |
+| 锁区流媒体与 AI 自动池 | `AI`、`ChatGPT`、`Gemini`、`Claude` 与 `TikTok` 默认优先 `AI-Auto`（非港澳台）；`動畫瘋` 默认 `TW-Auto`、`Abema` 默认 `JP-Auto`、`BBC` 默认 `UK-Auto`。 |
 | **Crypto 默认使用 `Proxy`** | 经审查的固定远程域名规则（含原 29 个根域）匹配 `Crypto`，该策略组不提供 `DIRECT`。广告遥测域名仍先命中 AdBlock；纯 IP 连接与未收录域名不受 Crypto 订阅保障。 |
-| **Paypal 默认使用 `Proxy`** | PayPal 所属规则命中服务策略；默认选路不等于保证所有请求都经代理。 |
+| **Paypal 默认使用 `Proxy`** | PayPal 所属规则命中服务策略，并提供 `DIRECT` 与地区自动池备选；默认选路不等于保证所有请求都经代理。 |
 | `AdBlock` | 相关订阅按拒绝策略处理；将子策略改为 `DIRECT` 不会让已命中 `REJECT` 的规则自动恢复匹配，排查时要核对实际规则和订阅。 |
 | `Final` | 没有被前述规则处理的流量由此组决定。 |
 

@@ -4,7 +4,7 @@
     "dns-server": "223.5.5.5,119.29.29.29,system",
     "doh-server": "https://dns.alidns.com/dns-query",
     "hijack-dns": "*:53",
-    "ip-mode": "dual",
+    "ip-mode": "prefer-v4",
     "ipv6-vif": "auto",
     "interface-mode": "auto",
     "sni-sniffing": "true",
@@ -17,7 +17,7 @@
     "dns-reject-mode": "NoAnswer",
     "proxy-test-url": "http://cp.cloudflare.com/generate_204",
     "internet-test-url": "http://wifi.vivo.com.cn/generate_204",
-    "test-timeout": "5",
+    "test-timeout": "3",
     "allow-wifi-access": "false"
   },
   "filters": [
@@ -27,15 +27,39 @@
     },
     {
       "name": "Auto_Filter",
-      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤)).*"
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*"
     },
     {
       "name": "Fallback_Filter",
-      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤)).*"
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*"
+    },
+    {
+      "name": "HK_Filter",
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*(🇭🇰|香港|Hong\\s*Kong|HKBN|HGC|WTT|PCCW|HKT|(?:^|[^a-z])(?:hk|hkg)(?![a-z]))"
+    },
+    {
+      "name": "TW_Filter",
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*(🇹🇼|台湾|臺湾|台灣|臺灣|台北|新北|台中|台南|高雄|彰化|HINET|CHT|Taiwan|Taipei|(?:^|[^a-z])(?:tw|twn|tpe)(?![a-z]))"
+    },
+    {
+      "name": "JP_Filter",
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*(🇯🇵|日本|东京|東京|大阪|名古屋|埼玉|福冈|北海道|Japan|Tokyo|Osaka|Saitama|Nagoya|Fukuoka|Softbank|KDDI|IIJ|NTT|Rakuten|(?:^|[^a-z])(?:jp|jpn)(?![a-z]))"
+    },
+    {
+      "name": "SG_Filter",
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*(🇸🇬|新加坡|狮城|獅城|Singapore|(?:^|[^a-z])(?:sg|sgp)(?![a-z]))"
+    },
+    {
+      "name": "US_Filter",
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*(🇺🇸|美国|美國|美东|美西|洛杉矶|圣何塞|硅谷|西雅图|芝加哥|纽约|达拉斯|凤凰城|波特兰|俄勒冈|阿什本|旧金山|United\\s*States|America|Los\\s*Angeles|San\\s*Jose|San\\s*Francisco|Seattle|Silicon\\s*Valley|Chicago|New\\s*York|Dallas|Ashburn|Phoenix|Portland|(?:^|[^a-z])(?:us|usa)(?![a-z]))"
+    },
+    {
+      "name": "UK_Filter",
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍)).*(🇬🇧|英国|英國|伦敦|倫敦|曼彻斯特|United\\s*Kingdom|Britain|England|London|Manchester|(?:^|[^a-z])(?:uk|gb|gbr)(?![a-z]))"
     },
     {
       "name": "AI_Filter",
-      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|香港|Hong\\s*Kong|🇭🇰|HKBN|HGC|WTT|PCCW|台湾|Taiwan|臺湾|台灣|臺灣|台北|新北|台中|高雄|HINET|CHT|🇹🇼|澳门|Macau|Macao|🇲🇴|(?:^|[^a-z])(?:hk|tw|mo)(?![a-z]))).*"
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|距离|官方|群组|频道|返利|维护|失联|续费|Traffic|Expire|Reset|Website|Channel|Notice|(?:^|[^0-9a-zA-Z.])(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)\\s*[xX×倍](?![0-9a-zA-Z])|(?:^|[^0-9a-zA-Z.])[xX×]\\s*(?:[2-9](?:\\.[0-9]+)?|[1-9][0-9]+(?:\\.[0-9]+)?|1\\.[5-9][0-9]*)(?![0-9a-zA-Z])|高倍|🇭🇰|香港|Hong\\s*Kong|HKBN|HGC|WTT|PCCW|HKT|(?:^|[^a-z])(?:hk|hkg)(?![a-z])|🇹🇼|台湾|臺湾|台灣|臺灣|台北|新北|台中|台南|高雄|彰化|HINET|CHT|Taiwan|Taipei|(?:^|[^a-z])(?:tw|twn|tpe)(?![a-z])|🇲🇴|澳门|澳門|Macau|Macao|(?:^|[^a-z])mo(?![a-z]))).*"
     }
   ],
   "groups": [
@@ -45,6 +69,12 @@
       "members": [
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -94,10 +124,94 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "DIRECT"
       ],
       "options": {},
       "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Final.png"
+    },
+    {
+      "name": "HK-Auto",
+      "type": "url-test",
+      "members": [
+        "HK_Filter"
+      ],
+      "options": {
+        "url": "http://cp.cloudflare.com/generate_204",
+        "interval": 600,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png"
+    },
+    {
+      "name": "TW-Auto",
+      "type": "url-test",
+      "members": [
+        "TW_Filter"
+      ],
+      "options": {
+        "url": "http://cp.cloudflare.com/generate_204",
+        "interval": 600,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png"
+    },
+    {
+      "name": "JP-Auto",
+      "type": "url-test",
+      "members": [
+        "JP_Filter"
+      ],
+      "options": {
+        "url": "http://cp.cloudflare.com/generate_204",
+        "interval": 600,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png"
+    },
+    {
+      "name": "SG-Auto",
+      "type": "url-test",
+      "members": [
+        "SG_Filter"
+      ],
+      "options": {
+        "url": "http://cp.cloudflare.com/generate_204",
+        "interval": 600,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png"
+    },
+    {
+      "name": "US-Auto",
+      "type": "url-test",
+      "members": [
+        "US_Filter"
+      ],
+      "options": {
+        "url": "http://cp.cloudflare.com/generate_204",
+        "interval": 600,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png"
+    },
+    {
+      "name": "UK-Auto",
+      "type": "url-test",
+      "members": [
+        "UK_Filter"
+      ],
+      "options": {
+        "url": "http://cp.cloudflare.com/generate_204",
+        "interval": 600,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png"
     },
     {
       "name": "AI-Auto",
@@ -117,6 +231,10 @@
       "type": "select",
       "members": [
         "AI-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "AI_Filter",
         "Proxy",
         "Auto",
@@ -131,6 +249,10 @@
       "type": "select",
       "members": [
         "AI-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "AI_Filter",
         "Proxy",
         "Auto",
@@ -145,6 +267,10 @@
       "type": "select",
       "members": [
         "AI-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "AI_Filter",
         "Proxy",
         "Auto",
@@ -159,6 +285,10 @@
       "type": "select",
       "members": [
         "AI-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "AI_Filter",
         "Proxy",
         "Auto",
@@ -175,6 +305,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -187,6 +323,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -200,6 +342,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -213,6 +361,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -225,6 +379,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -238,6 +398,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -250,6 +416,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -262,6 +434,13 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "US-Auto",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "UK-Auto",
+        "DIRECT",
         "ALL_Filter"
       ],
       "options": {},
@@ -274,6 +453,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -286,6 +471,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -298,6 +489,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -310,6 +507,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -322,6 +525,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -331,6 +540,11 @@
       "name": "TikTok",
       "type": "select",
       "members": [
+        "AI-Auto",
+        "JP-Auto",
+        "US-Auto",
+        "SG-Auto",
+        "UK-Auto",
         "Proxy",
         "Auto",
         "Fallback",
@@ -346,6 +560,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -358,6 +578,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -367,9 +593,15 @@
       "name": "Abema",
       "type": "select",
       "members": [
+        "JP-Auto",
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -379,9 +611,15 @@
       "name": "動畫瘋",
       "type": "select",
       "members": [
+        "TW-Auto",
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -394,6 +632,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -403,9 +647,15 @@
       "name": "BBC",
       "type": "select",
       "members": [
+        "UK-Auto",
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -419,6 +669,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -431,6 +687,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -443,6 +705,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -455,6 +723,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -467,6 +741,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -479,6 +759,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -491,6 +777,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -500,10 +792,16 @@
       "name": "Line",
       "type": "select",
       "members": [
-        "DIRECT",
         "Proxy",
         "Auto",
         "Fallback",
+        "TW-Auto",
+        "JP-Auto",
+        "HK-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
+        "DIRECT",
         "ALL_Filter"
       ],
       "options": {},
@@ -516,6 +814,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -528,6 +832,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "ALL_Filter"
       ],
       "options": {},
@@ -540,6 +850,12 @@
         "Proxy",
         "Auto",
         "Fallback",
+        "HK-Auto",
+        "TW-Auto",
+        "JP-Auto",
+        "SG-Auto",
+        "US-Auto",
+        "UK-Auto",
         "DIRECT",
         "ALL_Filter"
       ],
@@ -1162,6 +1478,240 @@
     {
       "type": "DOMAIN-SUFFIX",
       "value": "sina.com.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "manus.im",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "lovable.dev",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "v0.dev",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "replit.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "codeium.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "windsurf.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "replicate.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "elevenlabs.io",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "suno.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "runwayml.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "midjourney.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.midjourney.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "cdn.midjourney.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "alpha.midjourney.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "aliyundrive.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "aliyundrive.net",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "autonavi.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "95555.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "dingtalk.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "kuaishou.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "taptap.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "iqiyipic.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "iqiyi.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.iqiyi.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "passport.iqiyi.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "qiyi.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.qiyi.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "youku.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.youku.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "v.youku.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "mgtv.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.mgtv.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "hunantv.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.hunantv.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "uc.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.uc.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "drive.uc.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "vivo.com.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "www.vivo.com.cn",
       "policy": "DIRECT",
       "flags": []
     },

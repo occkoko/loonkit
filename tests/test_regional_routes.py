@@ -90,11 +90,13 @@ class RegionalRouteTests(unittest.TestCase):
             self.assertFalse(any(r.startswith(('USER-AGENT,', 'DOMAIN-KEYWORD,'))
                                  for r in content_rules((ROOT/row['path']).read_bytes())))
         text = (ROOT/'LoonKit.lcf').read_text()
-        for group in ('Apple', 'Microsoft', 'Bilibili', 'Speedtest', 'Line'):
+        for group in ('Apple', 'Microsoft', 'Bilibili', 'Speedtest'):
             line = re.search(r'(?m)^' + group + r' = (.*)$', text)[1].split('img-url', 1)[0]
-            self.assertEqual(line, 'select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,')
+            self.assertEqual(line, 'select,DIRECT,Proxy,Auto,Fallback,HK-Auto,TW-Auto,JP-Auto,SG-Auto,US-Auto,UK-Auto,ALL_Filter,')
+        line_policy = re.search(r'(?m)^Line = (.*)$', text)[1].split('img-url', 1)[0]
+        self.assertEqual(line_policy, 'select,Proxy,Auto,Fallback,TW-Auto,JP-Auto,HK-Auto,SG-Auto,US-Auto,UK-Auto,DIRECT,ALL_Filter,')
         paypal = re.search(r'(?m)^Paypal = (.*)$', text)[1].split('img-url', 1)[0]
-        self.assertEqual(paypal, 'select,Proxy,Auto,Fallback,ALL_Filter,')
+        self.assertEqual(paypal, 'select,Proxy,Auto,Fallback,US-Auto,HK-Auto,TW-Auto,JP-Auto,SG-Auto,UK-Auto,DIRECT,ALL_Filter,')
 
     def test_removed_regional_cn_scope_does_not_reintroduce_blanket_direct(self):
         # The high-risk RegionalCN subscription is entirely gone from active
@@ -103,7 +105,8 @@ class RegionalRouteTests(unittest.TestCase):
         self.assertNotIn('tag=Our-RegionalCN,',content)
         self.assertIn('GEOIP,CN,DIRECT,no-resolve',content)
         self.assertIn('FINAL,Final',content)
-        for host in ('autonavi.com','tenant.ksyungslb.com','tenant.kunlunhuf.com'):
+        self.assertEqual(self.router.match('autonavi.com', country='US')['predicted_policy'], 'DIRECT')
+        for host in ('tenant.ksyungslb.com','tenant.kunlunhuf.com'):
             for country in ('CN','US'):
                 self.assertTrue(self.router.match(host,country=country)['predicted_policy'].startswith('Final'))
 

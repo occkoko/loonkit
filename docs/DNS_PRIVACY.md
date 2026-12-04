@@ -39,7 +39,7 @@ Loon 官方 DNS 文档说明：加密 DNS 查询失败时，默认可以回落�
 dns-server = 223.5.5.5,119.29.29.29,system
 doh-server = https://dns.alidns.com/dns-query
 hijack-dns = *:53
-ip-mode = dual
+ip-mode = prefer-v4
 ipv6-vif = auto
 
 [Host]

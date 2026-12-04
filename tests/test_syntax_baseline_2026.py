@@ -68,6 +68,8 @@ class OfficialSyntax2026Contracts(unittest.TestCase):
             self.assertEqual(match_beta.group(1), value)
             if key == "dns-server":
                 self.assertEqual(match_main.group(1), "223.5.5.5,119.29.29.29,system")
+            elif key == "ip-mode":
+                self.assertEqual(match_main.group(1), "prefer-v4")
             else:
                 self.assertEqual(match_beta.group(1), match_main.group(1))
         for option in ("doq-server", "doh3-server", "ssid-trigger", "resource-parser"):

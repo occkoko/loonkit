@@ -1,17 +1,23 @@
 # 节点选择与自动故障切换
 
-LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作为默认节点测速地址。公共配置不内置个人节点，也不预先按国家或名称锁定地区线路。
+LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作为默认节点测速地址。公共配置不内置个人节点，但提供按国家/地区关键字自动筛选的节点池与高倍率防呆过滤，方便导入订阅后开箱即用。
 
-## 四个节点池
+## 节点池与地区自动池
 
-| 筛选器 | 初始范围 | 使用方式 |
+| 筛选器 / 自动池 | 初始范围 | 使用方式 |
 | --- | --- | --- |
-| `ALL_Filter` | 全部节点 | 手动选路，保留完整候选 |
-| `Auto_Filter` | 排除提示/倍率行 | `Auto` 定期测速，在候选中选择延迟最低的可用节点 |
-| `Fallback_Filter` | 排除提示/倍率行 | `Fallback` 从候选列表中选择**第一个可用节点**，不是第二快的节点 |
-| `AI_Filter` | 排除港澳台及提示行 | `AI-Auto` 定期测速，仅在非香港/台湾/澳门节点中选择延迟最低的可用节点 |
+| `ALL_Filter` | 全部节点 | 手动选路，保留完整节点视图（含高倍率与特殊节点） |
+| `Auto_Filter` | 排除提示/高倍率行 | `Auto` 定期测速，在候选中选择延迟最低的可用节点 |
+| `Fallback_Filter` | 排除提示/高倍率行 | `Fallback` 从候选列表中选择**第一个可用节点**，不是第二快的节点 |
+| `HK-Auto` (`HK_Filter`) | 香港节点（排除提示/高倍率） | 香港自动优选，可供 `Proxy`、流媒体等策略组一键切换 |
+| `TW-Auto` (`TW_Filter`) | 台湾节点（排除提示/高倍率） | 台湾自动优选，`動畫瘋` 默认优先使用 |
+| `JP-Auto` (`JP_Filter`) | 日本节点（排除提示/高倍率） | 日本自动优选，`Abema` 默认优先使用 |
+| `SG-Auto` (`SG_Filter`) | 新加坡节点（排除提示/高倍率） | 新加坡自动优选，可供日常代理与 AI/流媒体切换 |
+| `US-Auto` (`US_Filter`) | 美国节点（排除提示/高倍率） | 美国自动优选，可供 AI、流媒体与 PayPal 切换 |
+| `UK-Auto` (`UK_Filter`) | 英国节点（排除提示/高倍率） | 英国自动优选，`BBC` 默认优先使用 |
+| `AI-Auto` (`AI_Filter`) | 排除港澳台、提示与高倍率行 | `AI`、`ChatGPT`、`Gemini`、`Claude` 与 `TikTok` 默认优先使用 |
 
-`ALL_Filter` 默认为 `NameRegex, FilterKey = ".*"` 保留全部节点视图；`Auto_Filter` 与 `Fallback_Filter` 排除常见的「剩余 / 流量 / 到期 / 官网 / 倍率」等订阅提示行，`AI_Filter` 在此基础上额外排除香港、台湾与澳门节点，`AI`、`ChatGPT`、`Gemini`、`Claude` 四个策略组默认优先选用 `AI-Auto`。Loon 的节点测速结果也不能直接证明流媒体、AI 或游戏服务可用。
+`ALL_Filter` 默认为 `NameRegex, FilterKey = ".*"` 保留全部节点视图；`Auto_Filter`、`Fallback_Filter` 与各地区滤波器均排除「剩余 / 流量 / 到期 / 官网 / 倍率 / Traffic / Expire / Reset」等订阅提示行以及 `1.5x` 及以上、`\d+x`、`高倍` 等高倍率标识，避免自动测速误选高倍率节点；`AI_Filter` 在此基础上额外排除香港、台湾与澳门节点。Loon 的节点测速结果也不能直接证明流媒体、AI 或游戏服务可用，例如部分小机场若不含英国或台湾节点，需在对应策略组改选其他可用地区或节点。
 
 ## 导入节点后建议设置
 
@@ -31,11 +37,11 @@ LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作�
 | `Auto url` | `http://cp.cloudflare.com/generate_204` | 自动选低延迟节点 |
 | `Auto interval` | 600 秒 | 自动测速周期 |
 | `Auto tolerance` | 60 毫秒 | 减少小幅抖动引起的反复切换 |
-| `AI-Auto url` | `http://cp.cloudflare.com/generate_204` | AI 地区池自动选低延迟非港澳台节点 |
+| `AI-Auto` / 地区自动池 `url` | `http://cp.cloudflare.com/generate_204` | 各自动池优选低延迟节点（周期 `600` 秒，容差 `60` 毫秒） |
 | `Fallback url` | `http://cp.cloudflare.com/generate_204` | 判断候选节点可达性 |
 | `Fallback interval` | 900 秒 | 故障切换检测周期 |
 | `Fallback max-timeout` | 2200 毫秒 | 超时节点视为不可用 |
-| `test-timeout` | 5 秒 | 原生测速超时 |
+| `test-timeout` | 3 秒 | 原生测速超时 |
 | `internet-test-url` | `http://wifi.vivo.com.cn/generate_204` | 直连互联网检测，**不用于上述节点测速** |
 
 节点测速仅验证当前出口对 204 探测端点的连通性与延迟；若某条线路延迟很低但目标应用仍无法访问，检查该应用的单独策略与节点，而不是自动改为直连。

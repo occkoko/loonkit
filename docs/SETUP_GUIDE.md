@@ -8,15 +8,16 @@
 
 ## 2. 导入并应用配置
 
-1. 在 iPhone / iPad 的 Safari 打开 [LoonKit 一键导入](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2FYohakuSama%2Floonkit%2Fmain%2FLoonKit.lcf)。未唤起 App 时，进入 **配置 → 所有配置文件 → 右上角 ＋ → 从链接导入**。
-2. 手动导入请填入 [正式配置地址](https://raw.githubusercontent.com/YohakuSama/loonkit/main/LoonKit.lcf)，核对文件名后**应用**该配置。
+1. 在 iPhone / iPad 的 Safari 打开 [LoonKit 一键导入](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2Focckoko%2Floonkit%2Fmain%2FLoonKit.lcf)。未唤起 App 时，进入 **配置 → 所有配置文件 → 右上角 ＋ → 从链接导入**。
+2. 手动导入请填入 [正式配置地址](https://raw.githubusercontent.com/occkoko/loonkit/main/LoonKit.lcf)，核对文件名后**应用**该配置。
 3. 是否开启「托管」由使用需求决定；**不要为了导入成功就开启「全覆盖更新」**。它可能替换已有节点、订阅及本地设置。各开关的作用和后续维护方法请看[配置托管](./LOON_APP_SETTINGS.md)。
 
-## 3. 添加节点并完成选路
+## 3. 添加节点即可使用（懒人选路说明）
 
-1. 添加自己的节点或远程订阅，确认 Loon 的节点列表不为空。
-2. 打开策略页，在 `Proxy` 组手动选一个可连接的节点，再按需求选择 AI、开发平台、视频等服务组的策略。
-3. 需要自动选择或备用线路，再按[节点筛选与测速](./NODE_SELECTION.md)分别管理 `Auto_Filter` 和 `Fallback_Filter`；首次部署无须同时调整全部分组。
+1. 添加自己的节点或远程订阅，确认 Loon 的节点列表不为空后直接开启代理即可使用：
+   - `Proxy` 默认跟随 `Auto`（自动排除信息提示与高倍率节点后测速优选），并内建 `HK-Auto`、`TW-Auto`、`JP-Auto`、`SG-Auto`、`US-Auto`、`UK-Auto` 地区自动池。
+   - `AI` / `ChatGPT` / `Gemini` / `Claude` 与 `TikTok` 默认走 `AI-Auto`（自动避开香港、台湾与澳门节点）；`動畫瘋` 默认走 `TW-Auto`，`Abema` 默认走 `JP-Auto`，`BBC` 默认走 `UK-Auto`。
+2. 如有特定节点需求，再按[节点筛选与测速](./NODE_SELECTION.md)微调对应滤波器或策略组。
 
 ## 4. 首次验收
 

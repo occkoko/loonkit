@@ -41,29 +41,42 @@ class PolicySelectionTests(unittest.TestCase):
 
     def test_filters_isolate_manual_and_automatic_candidates(self):
         self.assertEqual(self.filters["ALL_Filter"], 'NameRegex, FilterKey = ".*"')
-        for name in ("Auto_Filter", "Fallback_Filter", "AI_Filter"):
+        region_pools = ("HK-Auto", "TW-Auto", "JP-Auto", "SG-Auto", "US-Auto", "UK-Auto")
+        for name in ("Auto_Filter", "Fallback_Filter", "AI_Filter",
+                     "HK_Filter", "TW_Filter", "JP_Filter", "SG_Filter", "US_Filter", "UK_Filter"):
             self.assertIn("FilterKey =", self.filters[name])
             self.assertIn("剩余", self.filters[name])
-        self.assertTrue(self.groups["Proxy"].startswith("select,Auto,Fallback,ALL_Filter,"))
+        self.assertTrue(self.groups["Proxy"].startswith(
+            "select,Auto,Fallback,HK-Auto,TW-Auto,JP-Auto,SG-Auto,US-Auto,UK-Auto,ALL_Filter,"))
         self.assertTrue(self.groups["Auto"].startswith("url-test,Auto_Filter,"))
         self.assertTrue(self.groups["Fallback"].startswith("fallback,Fallback_Filter,"))
-        self.assertTrue(self.groups["AI-Auto"].startswith("url-test,AI_Filter,"))
+        for code in ("HK", "TW", "JP", "SG", "US", "UK", "AI"):
+            self.assertTrue(self.groups[code + "-Auto"].startswith("url-test," + code + "_Filter,"), code)
         for ai_group in ("AI", "ChatGPT", "Gemini", "Claude"):
-            self.assertTrue(self.groups[ai_group].startswith("select,AI-Auto,AI_Filter,"), ai_group)
+            self.assertTrue(self.groups[ai_group].startswith(
+                "select,AI-Auto,JP-Auto,SG-Auto,US-Auto,UK-Auto,AI_Filter,"), ai_group)
+        self.assertTrue(self.groups["TikTok"].startswith("select,AI-Auto,"))
+        self.assertTrue(self.groups["動畫瘋"].startswith("select,TW-Auto,"))
+        self.assertTrue(self.groups["Abema"].startswith("select,JP-Auto,"))
+        self.assertTrue(self.groups["BBC"].startswith("select,UK-Auto,"))
+        self.assertTrue(self.groups["Line"].startswith("select,Proxy,"))
+        self.assertIn(",DIRECT,", self.groups["Paypal"])
         # All existing service selectors retain manual/auto/fallback access.
+        auto_groups = {"Proxy", "Auto", "Fallback", "AI-Auto", "AdBlock", "Final", *region_pools}
         for name in self.groups:
-            if name in ("Proxy", "Auto", "Fallback", "AI-Auto", "AdBlock", "Final"):
+            if name in auto_groups:
                 continue
             self.assertIn("ALL_Filter", self.groups[name], name)
 
     def test_native_probe_address_is_consistent(self):
         probe = "http://cp.cloudflare.com/generate_204"
         self.assertEqual(self.general["proxy-test-url"], probe)
-        for name in ("Auto", "Fallback", "AI-Auto"):
+        for name in ("Auto", "Fallback", "AI-Auto",
+                     "HK-Auto", "TW-Auto", "JP-Auto", "SG-Auto", "US-Auto", "UK-Auto"):
             self.assertIn("url = " + probe, self.groups[name])
         self.assertEqual(self.general["internet-test-url"],
                          "http://wifi.vivo.com.cn/generate_204")
-        self.assertEqual(self.general["test-timeout"], "5")
+        self.assertEqual(self.general["test-timeout"], "3")
 
     def test_balanced_intervals_and_failover_threshold(self):
         self.assertIn("interval = 600", self.groups["Auto"])
@@ -73,9 +86,17 @@ class PolicySelectionTests(unittest.TestCase):
 
     def test_small_and_large_subscription_names_have_no_default_exclusions(self):
         # Static filter-regex regression, not an actual Loon network performance test.
-        info_nodes = ["剩余流量：120 GB", "套餐到期：2027-01-01", "官网：example.com", "香港 3x倍率"]
+        info_nodes = [
+            "剩余流量：120 GB", "套餐到期：2027-01-01", "官网：example.com",
+            "香港 3x倍率", "香港 [2x]", "香港 IPLC 1.5x", "日本 x5 专线",
+            "Traffic Reset in 12 days", "Expire: 2026-12-31",
+        ]
         hk_tw_mo_nodes = ["HK 01", "HK01", "🇭🇰 香港-BGP", "TW 02", "TW02", "台湾家宽", "🇹🇼 Taiwan", "MO 01", "澳门节点"]
-        non_hk_tw_nodes = ["US 01", "US-Mobile 01", "Network-US 01", "Demo-JP 01", "🇯🇵 日本 01", "SG 新加坡 01", "UK London"]
+        non_hk_tw_nodes = [
+            "US 01", "US-Mobile 01", "Network-US 01", "Demo-JP 01",
+            "🇯🇵 日本 01", "SG 新加坡 01", "UK London", "Australia 01",
+        ]
+        self.assertIsNotNone(re.search(self.filters["HK_Filter"].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", ""), "香港 0.5x", re.IGNORECASE))
         for size in (1, 6, 120):
             nodes = [f"Airport-{(i % 3) + 1}-节点-{i}" for i in range(size)]
             for name in ("ALL_Filter", "Auto_Filter", "Fallback_Filter", "AI_Filter"):
@@ -87,6 +108,19 @@ class PolicySelectionTests(unittest.TestCase):
         ai_pattern = self.filters["AI_Filter"].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", "")
         self.assertEqual([n for n in hk_tw_mo_nodes if re.search(ai_pattern, n, re.IGNORECASE)], [])
         self.assertEqual([n for n in non_hk_tw_nodes if re.search(ai_pattern, n, re.IGNORECASE)], non_hk_tw_nodes)
+        region_checks = {
+            "HK_Filter": ("🇭🇰 香港 01 [1x]", "HK01", "香港 [3x]"),
+            "TW_Filter": ("🇹🇼 台湾 HINET", "TW02", "Network-US 01"),
+            "JP_Filter": ("🇯🇵 日本 01", "Demo-JP 01", "日本 3x"),
+            "SG_Filter": ("🇸🇬 新加坡 01", "V2Ray-SG-02", "Australia 01"),
+            "US_Filter": ("🇺🇸 美国 洛杉矶", "Network-US 01", "Russia Moscow"),
+            "UK_Filter": ("🇬🇧 英国 伦敦", "UK London", "SG 新加坡 01"),
+        }
+        for fname, (pos1, pos2, neg) in region_checks.items():
+            pat = self.filters[fname].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", "")
+            self.assertIsNotNone(re.search(pat, pos1, re.IGNORECASE), (fname, pos1))
+            self.assertIsNotNone(re.search(pat, pos2, re.IGNORECASE), (fname, pos2))
+            self.assertIsNone(re.search(pat, neg, re.IGNORECASE), (fname, neg))
         self.assertEqual(self.profile.splitlines()[0], "# LoonKit " + __import__("json").loads((ROOT / "build/release_spec.json").read_text())["stable_release_version"])
 
     def test_auto_prioritizes_latency_and_fallback_uses_order(self):
@@ -129,7 +163,7 @@ class PolicySelectionTests(unittest.TestCase):
             "dns-server": "223.5.5.5,119.29.29.29,system",
             "doh-server": "https://dns.alidns.com/dns-query",
             "hijack-dns": "*:53",
-            "ip-mode": "dual",
+            "ip-mode": "prefer-v4",
             "ipv6-vif": "auto",
             "disable-stun": "false",
             "udp-fallback-mode": "REJECT",
