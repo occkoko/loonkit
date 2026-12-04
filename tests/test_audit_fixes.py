@@ -74,7 +74,7 @@ class AuditFixTests(unittest.TestCase):
         self.assertEqual(asset['local_path'], manifest['plugin_path'])
         self.assertEqual(asset['sha256'], manifest['plugin_sha256'])
         self.assertIn('GEOIP,CN,DIRECT,no-resolve',new)
-        self.assertIn('dns-reject-mode = LOOPBACKIP',new)
+        self.assertIn('dns-reject-mode = NoAnswer',new)
 
     def test_public_cli_uses_the_real_formal_profile(self):
         for args in [('match','open.spotify.com'),('coverage',),('audit',)]:

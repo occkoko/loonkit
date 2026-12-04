@@ -1,7 +1,7 @@
 # LoonKit v7.0.16
 
 [General]
-dns-server = 223.5.5.5,223.6.6.6
+dns-server = 223.5.5.5,119.29.29.29,system
 doh-server = https://dns.alidns.com/dns-query
 hijack-dns = *:53
 ip-mode = dual
@@ -10,12 +10,12 @@ interface-mode = auto
 sni-sniffing = true
 skip-proxy = 127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,localhost,*.local,captive.apple.com
 bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
-real-ip = *.apple.com,*.icloud.com,dns.msftncsi.com,*.srv.nintendo.net,*.xboxlive.com
+real-ip = *.apple.com,*.icloud.com,dns.msftncsi.com,*.msftncsi.com,msftconnecttest.com,*.msftconnecttest.com,*.srv.nintendo.net,*.stun.playstation.net,xbox.*.microsoft.com,*.xboxlive.com,*.battlenet.com.cn,*.battlenet.com,*.blzstatic.cn,*.battle.net
 disable-stun = false
 udp-fallback-mode = REJECT
 domain-reject-mode = DNS
-dns-reject-mode = LOOPBACKIP
-proxy-test-url = http://www.bing.com
+dns-reject-mode = NoAnswer
+proxy-test-url = http://cp.cloudflare.com/generate_204
 internet-test-url = http://wifi.vivo.com.cn/generate_204
 test-timeout = 5
 allow-wifi-access = false
@@ -28,96 +28,96 @@ allow-wifi-access = false
 
 [Remote Filter]
 ALL_Filter = NameRegex, FilterKey = ".*"
-Auto_Filter = NameRegex, FilterKey = ".*"
-Fallback_Filter = NameRegex, FilterKey = ".*"
+Auto_Filter = NameRegex, FilterKey = "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤)).*"
+Fallback_Filter = NameRegex, FilterKey = "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤)).*"
 
 [Proxy Group]
-Proxy = select,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Proxy.png
-Auto = url-test,Auto_Filter,url = http://www.bing.com,interval = 600,tolerance = 60,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png
-Fallback = fallback,Fallback_Filter,url = http://www.bing.com,interval = 900,max-timeout = 2200,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Fallback.png
-AdBlock = select,REJECT,DIRECT,Proxy,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AdBlock.png
-Final = select,Proxy,Auto,Fallback,DIRECT,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Final.png
-AI = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AI.png
-ChatGPT = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/ChatGPT.png
-Gemini = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Gemini.png
-Claude = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Claude.png
-GitHub = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/GitHub.png
-Google = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Google.png
-Microsoft = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Microsoft.png
-Apple = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Apple.png
-Cloudflare = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Cloudflare.png
-Speedtest = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Speedtest.png
-Crypto = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/a9d4e9dc22f573d3f2a4ccd3776441d007f1e686/icons/Crypto.png
-Paypal = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Paypal.png
-YouTube = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/YouTube.png
-Netflix = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Netflix.png
-Disney = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Disney.png
-PrimeVideo = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/PrimeVideo.png
-Spotify = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Spotify.png
-TikTok = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/TikTok.png
-Twitch = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Twitch.png
-HBO = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/HBO.png
-Abema = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Abema.png
-動畫瘋 = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AnimeCrazy.png
-Dazn = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Dazn.png
-BBC = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/BBC.png
-Bilibili = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Bilibili.png
-Telegram = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Telegram.png
-Whatsapp = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Whatsapp.png
-Instagram = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Instagram.png
-Facebook = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Facebook.png
-Twitter = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Twitter.png
-Discord = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Discord.png
-Line = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Line.png
-Reddit = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Reddit.png
-Linkedin = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Linkedin.png
-Steam = select,Proxy,Auto,Fallback,DIRECT,ALL_Filter,img-url = https://raw.githubusercontent.com/YohakuSama/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Steam.png
+Proxy = select,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Proxy.png
+Auto = url-test,Auto_Filter,url = http://cp.cloudflare.com/generate_204,interval = 600,tolerance = 60,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Auto.png
+Fallback = fallback,Fallback_Filter,url = http://cp.cloudflare.com/generate_204,interval = 900,max-timeout = 2200,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Fallback.png
+AdBlock = select,REJECT,DIRECT,Proxy,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AdBlock.png
+Final = select,Proxy,Auto,Fallback,DIRECT,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Final.png
+AI = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AI.png
+ChatGPT = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/ChatGPT.png
+Gemini = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Gemini.png
+Claude = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Claude.png
+GitHub = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/GitHub.png
+Google = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Google.png
+Microsoft = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Microsoft.png
+Apple = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Apple.png
+Cloudflare = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Cloudflare.png
+Speedtest = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Speedtest.png
+Crypto = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/a9d4e9dc22f573d3f2a4ccd3776441d007f1e686/icons/Crypto.png
+Paypal = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Paypal.png
+YouTube = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/YouTube.png
+Netflix = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Netflix.png
+Disney = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Disney.png
+PrimeVideo = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/PrimeVideo.png
+Spotify = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Spotify.png
+TikTok = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/TikTok.png
+Twitch = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Twitch.png
+HBO = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/HBO.png
+Abema = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Abema.png
+動畫瘋 = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AnimeCrazy.png
+Dazn = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Dazn.png
+BBC = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/BBC.png
+Bilibili = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Bilibili.png
+Telegram = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Telegram.png
+Whatsapp = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Whatsapp.png
+Instagram = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Instagram.png
+Facebook = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Facebook.png
+Twitter = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Twitter.png
+Discord = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Discord.png
+Line = select,DIRECT,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Line.png
+Reddit = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Reddit.png
+Linkedin = select,Proxy,Auto,Fallback,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Linkedin.png
+Steam = select,Proxy,Auto,Fallback,DIRECT,ALL_Filter,img-url = https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Steam.png
 
 [Remote Rule]
-https://raw.githubusercontent.com/YohakuSama/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/AdBlockBalanced.lsr, policy=AdBlock, tag=Our-AdBlock-Balanced, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/Crypto.lsr, policy=Crypto, tag=Our-Crypto, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticCore.lsr, policy=DIRECT, tag=Our-DomesticCore, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/8aa47091f5a88aa71ff3f5c9d92d8a85ebaaee73/rules/releases/v7.0.15/DomesticSupplement.lsr, policy=DIRECT, tag=Our-DomesticSupplement, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamCN.lsr, policy=DIRECT, tag=Our-SteamCN, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticAI.lsr, policy=DIRECT, tag=Our-DomesticAI, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/ChatGPT.lsr, policy=ChatGPT, tag=Our-ChatGPT, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Gemini.lsr, policy=Gemini, tag=Our-Gemini, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Claude.lsr, policy=Claude, tag=Our-Claude, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AIScoped.lsr, policy=AI, tag=Our-AIScoped, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/GitHub.lsr, policy=GitHub, tag=Our-GitHub, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Speedtest.lsr, policy=Speedtest, tag=Our-Speedtest, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AppleOTA.lsr, policy=Apple, tag=Our-AppleOTA, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/Apple.lsr, policy=Apple, tag=Our-Apple, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Cloudflare.lsr, policy=Cloudflare, tag=Our-Cloudflare, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Spotify.lsr, policy=Spotify, tag=Our-Service-Spotify, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Twitch.lsr, policy=Twitch, tag=Our-Service-Twitch, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-BBC.lsr, policy=BBC, tag=Our-Service-BBC, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Line.lsr, policy=Line, tag=Our-Service-Line, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Reddit.lsr, policy=Reddit, tag=Our-Service-Reddit, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Linkedin.lsr, policy=Linkedin, tag=Our-Service-Linkedin, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Abema.lsr, policy=Abema, tag=Our-Service-Abema, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/SharedInfrastructure.lsr, policy=Proxy, tag=Our-SharedInfrastructure, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamGlobal.lsr, policy=Steam, tag=Our-SteamGlobal, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/YouTube.lsr, policy=YouTube, tag=Our-YouTube, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/Netflix.lsr, policy=Netflix, tag=Our-Netflix, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Disney.lsr, policy=Disney, tag=Our-Disney, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/PrimeVideo.lsr, policy=PrimeVideo, tag=Our-PrimeVideo, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/TikTok.lsr, policy=TikTok, tag=Our-TikTok, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Bilibili.lsr, policy=Bilibili, tag=Our-Bilibili, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AnimeCrazy.lsr, policy=動畫瘋, tag=Our-AnimeCrazy, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Dazn.lsr, policy=Dazn, tag=Our-Dazn, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Telegram.lsr, policy=Telegram, tag=Our-Telegram, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Whatsapp.lsr, policy=Whatsapp, tag=Our-Whatsapp, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Instagram.lsr, policy=Instagram, tag=Our-Instagram, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Facebook.lsr, policy=Facebook, tag=Our-Facebook, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Twitter.lsr, policy=Twitter, tag=Our-Twitter, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Discord.lsr, policy=Discord, tag=Our-Discord, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/HBO.lsr, policy=HBO, tag=Our-HBO, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Google.lsr, policy=Google, tag=Our-Google, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Microsoft.lsr, policy=Microsoft, tag=Our-Microsoft, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Steam.lsr, policy=Steam, tag=Our-Steam, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Paypal.lsr, policy=Paypal, tag=Our-Paypal, enabled=true
-https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/ChinaDirect.lsr, policy=DIRECT, tag=Our-ChinaDirect-Scoped, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/AdBlockBalanced.lsr, policy=AdBlock, tag=Our-AdBlock-Balanced, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/Crypto.lsr, policy=Crypto, tag=Our-Crypto, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticCore.lsr, policy=DIRECT, tag=Our-DomesticCore, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/8aa47091f5a88aa71ff3f5c9d92d8a85ebaaee73/rules/releases/v7.0.15/DomesticSupplement.lsr, policy=DIRECT, tag=Our-DomesticSupplement, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamCN.lsr, policy=DIRECT, tag=Our-SteamCN, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticAI.lsr, policy=DIRECT, tag=Our-DomesticAI, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/ChatGPT.lsr, policy=ChatGPT, tag=Our-ChatGPT, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Gemini.lsr, policy=Gemini, tag=Our-Gemini, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Claude.lsr, policy=Claude, tag=Our-Claude, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AIScoped.lsr, policy=AI, tag=Our-AIScoped, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/GitHub.lsr, policy=GitHub, tag=Our-GitHub, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Speedtest.lsr, policy=Speedtest, tag=Our-Speedtest, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AppleOTA.lsr, policy=Apple, tag=Our-AppleOTA, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/Apple.lsr, policy=Apple, tag=Our-Apple, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Cloudflare.lsr, policy=Cloudflare, tag=Our-Cloudflare, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Spotify.lsr, policy=Spotify, tag=Our-Service-Spotify, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Twitch.lsr, policy=Twitch, tag=Our-Service-Twitch, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-BBC.lsr, policy=BBC, tag=Our-Service-BBC, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Line.lsr, policy=Line, tag=Our-Service-Line, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Reddit.lsr, policy=Reddit, tag=Our-Service-Reddit, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Linkedin.lsr, policy=Linkedin, tag=Our-Service-Linkedin, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Abema.lsr, policy=Abema, tag=Our-Service-Abema, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/SharedInfrastructure.lsr, policy=Proxy, tag=Our-SharedInfrastructure, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamGlobal.lsr, policy=Steam, tag=Our-SteamGlobal, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/YouTube.lsr, policy=YouTube, tag=Our-YouTube, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/Netflix.lsr, policy=Netflix, tag=Our-Netflix, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Disney.lsr, policy=Disney, tag=Our-Disney, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/PrimeVideo.lsr, policy=PrimeVideo, tag=Our-PrimeVideo, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/TikTok.lsr, policy=TikTok, tag=Our-TikTok, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Bilibili.lsr, policy=Bilibili, tag=Our-Bilibili, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AnimeCrazy.lsr, policy=動畫瘋, tag=Our-AnimeCrazy, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Dazn.lsr, policy=Dazn, tag=Our-Dazn, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Telegram.lsr, policy=Telegram, tag=Our-Telegram, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Whatsapp.lsr, policy=Whatsapp, tag=Our-Whatsapp, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Instagram.lsr, policy=Instagram, tag=Our-Instagram, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Facebook.lsr, policy=Facebook, tag=Our-Facebook, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Twitter.lsr, policy=Twitter, tag=Our-Twitter, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Discord.lsr, policy=Discord, tag=Our-Discord, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/HBO.lsr, policy=HBO, tag=Our-HBO, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Google.lsr, policy=Google, tag=Our-Google, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Microsoft.lsr, policy=Microsoft, tag=Our-Microsoft, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Steam.lsr, policy=Steam, tag=Our-Steam, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Paypal.lsr, policy=Paypal, tag=Our-Paypal, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/ChinaDirect.lsr, policy=DIRECT, tag=Our-ChinaDirect-Scoped, enabled=true
 
 [Host]
 dns.alidns.com = 223.5.5.5
@@ -145,8 +145,44 @@ DOMAIN-SUFFIX,servicewechat.net,DIRECT
 DOMAIN-SUFFIX,wechat.com,DIRECT
 DOMAIN-SUFFIX,wechatapp.com,DIRECT
 DOMAIN-SUFFIX,we.chat,DIRECT
+DOMAIN,statsig.anthropic.com,Claude
+DOMAIN,anthropic.auth0.com,Claude
+DOMAIN,anthropic-com.ghost.io,Claude
+DOMAIN,anthropic.imgix.net,Claude
+DOMAIN,anthropic.com.cdn.cloudflare.net,Claude
+DOMAIN-SUFFIX,withpersona.com,Claude
+DOMAIN-SUFFIX,frompersona.com,Claude
+DOMAIN,cdn.workos.com,ChatGPT
+DOMAIN,forwarder.workos.com,ChatGPT
+DOMAIN,frontend-apps-multi-region.workos.com,ChatGPT
+DOMAIN,setup.workos.com,ChatGPT
+DOMAIN,images.workoscdn.com,ChatGPT
+DOMAIN,workos.imgix.net,ChatGPT
+DOMAIN,client-api.arkoselabs.com,ChatGPT
+DOMAIN-SUFFIX,gov.cn,DIRECT
+DOMAIN-SUFFIX,edu.cn,DIRECT
+DOMAIN-SUFFIX,ac.cn,DIRECT
+DOMAIN-SUFFIX,org.cn,DIRECT
+DOMAIN-SUFFIX,12306.cn,DIRECT
+DOMAIN-SUFFIX,10086.cn,DIRECT
+DOMAIN-SUFFIX,189.cn,DIRECT
+DOMAIN-SUFFIX,chinaunicom.cn,DIRECT
+DOMAIN-SUFFIX,chinatelecom.com.cn,DIRECT
+DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+DOMAIN-SUFFIX,boc.cn,DIRECT
+DOMAIN-SUFFIX,ccb.com.cn,DIRECT
+DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+DOMAIN-SUFFIX,cib.com.cn,DIRECT
+DOMAIN-SUFFIX,pingan.com.cn,DIRECT
+DOMAIN-SUFFIX,wps.cn,DIRECT
+DOMAIN-SUFFIX,kdocs.cn,DIRECT
+DOMAIN-SUFFIX,feishu.cn,DIRECT
+DOMAIN-SUFFIX,chsi.com.cn,DIRECT
+DOMAIN-SUFFIX,sto.cn,DIRECT
+DOMAIN-SUFFIX,yto.net.cn,DIRECT
+DOMAIN-SUFFIX,sina.com.cn,DIRECT
 GEOIP,CN,DIRECT,no-resolve
 FINAL,Final
 
 [Plugin]
-https://raw.githubusercontent.com/YohakuSama/loonkit/274dd172f147727445b15b9cc70a4c01881ad202/release/Network_Diagnostics.plugin, enabled=true
+https://raw.githubusercontent.com/occkoko/loonkit/e2e2327ac98e8f690ceab7e5fd79192a8b0147a7/release/Network_Diagnostics.plugin, enabled=true

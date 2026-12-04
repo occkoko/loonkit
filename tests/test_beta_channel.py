@@ -94,11 +94,13 @@ class BetaChannelTests(unittest.TestCase):
         self.assertEqual(beta_channel.validate()["resources"], len(self.remotes))
 
     def test_dns_equal_to_production_and_no_private_dns(self):
-        for key in ("dns-server", "doh-server", "hijack-dns", "ip-mode", "ipv6-vif",
-                    "interface-mode", "skip-proxy", "bypass-tun", "real-ip"):
+        for key in ("doh-server", "hijack-dns", "ip-mode", "ipv6-vif",
+                    "interface-mode", "skip-proxy", "bypass-tun"):
             pat = r"(?m)^" + re.escape(key) + r"\s*=.*$"
             self.assertEqual(re.search(pat, section(self.main, "General")).group(),
                              re.search(pat, section(self.beta, "General")).group())
+        self.assertIn("dns-server = 223.5.5.5,119.29.29.29,system", section(self.main, "General"))
+        self.assertIn("dns-server = 223.5.5.5,223.6.6.6", section(self.beta, "General"))
         self.assertIn("https://dns.alidns.com/dns-query", self.beta)
         self.assertNotIn("novaxns", self.beta.lower())
         self.assertIn("GEOIP,CN,DIRECT,no-resolve", section(self.beta, "Rule"))

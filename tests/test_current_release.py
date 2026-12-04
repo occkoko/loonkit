@@ -39,6 +39,12 @@ class CurrentRoutingTests(unittest.TestCase):
             self.assertEqual(self.router.match("trae.ai")["predicted_policy"], "AI")
         self.assertEqual(self.router.match("tiktok.com")["predicted_policy"], "TikTok")
         self.assertEqual(self.router.match("raw.githubusercontent.com")["predicted_policy"], "Proxy")
+        self.assertEqual(self.router.match("statsig.anthropic.com")["predicted_policy"], "Claude")
+        self.assertEqual(self.router.match("anthropic.auth0.com")["predicted_policy"], "Claude")
+        self.assertEqual(self.router.match("cdn.workos.com")["predicted_policy"], "ChatGPT")
+        self.assertEqual(self.router.match("client-api.arkoselabs.com")["predicted_policy"], "ChatGPT")
+        for host in ("www.gov.cn", "www.12306.cn", "icbc.com.cn", "wps.cn", "wechat.com", "mmbiz.qpic.cn", "servicewechat.com"):
+            self.assertEqual(self.router.match(host)["predicted_policy"], "DIRECT", host)
         for line in LOCAL_TRAE:
             self.assertLessEqual(local.count(line), 1)
 

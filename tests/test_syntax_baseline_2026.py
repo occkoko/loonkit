@@ -66,7 +66,10 @@ class OfficialSyntax2026Contracts(unittest.TestCase):
             match_main = pattern.search(main)
             self.assertIsNotNone(match_beta, key)
             self.assertEqual(match_beta.group(1), value)
-            self.assertEqual(match_beta.group(1), match_main.group(1))
+            if key == "dns-server":
+                self.assertEqual(match_main.group(1), "223.5.5.5,119.29.29.29,system")
+            else:
+                self.assertEqual(match_beta.group(1), match_main.group(1))
         for option in ("doq-server", "doh3-server", "ssid-trigger", "resource-parser"):
             self.assertIsNone(re.search(r"(?m)^" + re.escape(option) + r"\s*=", general))
         self.assertNotIn("server:system", self.beta)

@@ -2,15 +2,15 @@
   "schema_version": 2,
   "label": "v7.0.16",
   "profile_sha256": {
-    "LoonKit.lcf": "d0ee7d8f47bc730436bdc3c3a06731da8a1c5dde9e89f4356bb5f62053cc8d11"
+    "LoonKit.lcf": "3db3b546a3e70afacfc9d4dd4c97a339b4571ca1a3d4683fd95edf7785229d4e"
   },
-  "runtime_directives_sha256": "032c336c31b51a88ab0f01dcd57df94fb31e3b43f92a39ed020162f5543a7265",
+  "runtime_directives_sha256": "130597f1d10cd0f9e659b276d3c501f76f78d22b08b51d286c702bbd38d2aed8",
   "remote_subscription_count": 44,
   "remote_rule_count": 196797,
   "runtime_rule_matcher_count": 196797,
   "runtime_resources": [
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/AdBlockBalanced.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/AdBlockBalanced.lsr",
       "commit": "90659c20351c37fe505d7db18896baf0aeb8f59d",
       "path": "rules/releases/v7.0.13/AdBlockBalanced.lsr",
       "policy": "AdBlock",
@@ -20,7 +20,7 @@
       "matcher_count": 76894
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/Crypto.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/Crypto.lsr",
       "commit": "90659c20351c37fe505d7db18896baf0aeb8f59d",
       "path": "rules/releases/v7.0.13/Crypto.lsr",
       "policy": "Crypto",
@@ -30,7 +30,7 @@
       "matcher_count": 219
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticCore.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticCore.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/DomesticCore.lsr",
       "policy": "DIRECT",
@@ -40,7 +40,7 @@
       "matcher_count": 6
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/8aa47091f5a88aa71ff3f5c9d92d8a85ebaaee73/rules/releases/v7.0.15/DomesticSupplement.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/8aa47091f5a88aa71ff3f5c9d92d8a85ebaaee73/rules/releases/v7.0.15/DomesticSupplement.lsr",
       "commit": "8aa47091f5a88aa71ff3f5c9d92d8a85ebaaee73",
       "path": "rules/releases/v7.0.15/DomesticSupplement.lsr",
       "policy": "DIRECT",
@@ -50,7 +50,7 @@
       "matcher_count": 5
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamCN.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamCN.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/SteamCN.lsr",
       "policy": "DIRECT",
@@ -60,7 +60,7 @@
       "matcher_count": 13
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticAI.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/DomesticAI.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/DomesticAI.lsr",
       "policy": "DIRECT",
@@ -70,7 +70,7 @@
       "matcher_count": 10
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/ChatGPT.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/ChatGPT.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/ChatGPT.lsr",
       "policy": "ChatGPT",
@@ -80,7 +80,7 @@
       "matcher_count": 19
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Gemini.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Gemini.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Gemini.lsr",
       "policy": "Gemini",
@@ -90,7 +90,7 @@
       "matcher_count": 20
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Claude.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Claude.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Claude.lsr",
       "policy": "Claude",
@@ -100,7 +100,7 @@
       "matcher_count": 9
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AIScoped.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AIScoped.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/AIScoped.lsr",
       "policy": "AI",
@@ -110,7 +110,7 @@
       "matcher_count": 81
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/GitHub.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/GitHub.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/GitHub.lsr",
       "policy": "GitHub",
@@ -120,7 +120,7 @@
       "matcher_count": 29
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Speedtest.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Speedtest.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Speedtest.lsr",
       "policy": "Speedtest",
@@ -130,7 +130,7 @@
       "matcher_count": 8
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AppleOTA.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AppleOTA.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/AppleOTA.lsr",
       "policy": "Apple",
@@ -140,7 +140,7 @@
       "matcher_count": 82
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/Apple.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/Apple.lsr",
       "commit": "46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee",
       "path": "rules/releases/v7.0.16/Apple.lsr",
       "policy": "Apple",
@@ -150,7 +150,7 @@
       "matcher_count": 1560
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Cloudflare.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Cloudflare.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Cloudflare.lsr",
       "policy": "Cloudflare",
@@ -160,7 +160,7 @@
       "matcher_count": 7
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Spotify.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Spotify.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Service-Spotify.lsr",
       "policy": "Spotify",
@@ -170,7 +170,7 @@
       "matcher_count": 15
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Twitch.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Twitch.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Service-Twitch.lsr",
       "policy": "Twitch",
@@ -180,7 +180,7 @@
       "matcher_count": 7
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-BBC.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-BBC.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Service-BBC.lsr",
       "policy": "BBC",
@@ -190,7 +190,7 @@
       "matcher_count": 13
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Line.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Line.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Service-Line.lsr",
       "policy": "Line",
@@ -200,7 +200,7 @@
       "matcher_count": 13
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Reddit.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Reddit.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Service-Reddit.lsr",
       "policy": "Reddit",
@@ -210,7 +210,7 @@
       "matcher_count": 12
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Linkedin.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Linkedin.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Service-Linkedin.lsr",
       "policy": "Linkedin",
@@ -220,7 +220,7 @@
       "matcher_count": 6
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Abema.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Abema.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Service-Abema.lsr",
       "policy": "Abema",
@@ -230,7 +230,7 @@
       "matcher_count": 9
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/SharedInfrastructure.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/SharedInfrastructure.lsr",
       "commit": "46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee",
       "path": "rules/releases/v7.0.16/SharedInfrastructure.lsr",
       "policy": "Proxy",
@@ -240,7 +240,7 @@
       "matcher_count": 25
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamGlobal.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamGlobal.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/SteamGlobal.lsr",
       "policy": "Steam",
@@ -250,7 +250,7 @@
       "matcher_count": 4
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/YouTube.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/YouTube.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/YouTube.lsr",
       "policy": "YouTube",
@@ -260,7 +260,7 @@
       "matcher_count": 183
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/Netflix.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/Netflix.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.5/Netflix.lsr",
       "policy": "Netflix",
@@ -270,7 +270,7 @@
       "matcher_count": 30
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Disney.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Disney.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Disney.lsr",
       "policy": "Disney",
@@ -280,7 +280,7 @@
       "matcher_count": 185
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/PrimeVideo.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/PrimeVideo.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/PrimeVideo.lsr",
       "policy": "PrimeVideo",
@@ -290,7 +290,7 @@
       "matcher_count": 30
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/TikTok.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/TikTok.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.5/TikTok.lsr",
       "policy": "TikTok",
@@ -300,7 +300,7 @@
       "matcher_count": 54
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Bilibili.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Bilibili.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Bilibili.lsr",
       "policy": "Bilibili",
@@ -310,7 +310,7 @@
       "matcher_count": 120
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AnimeCrazy.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AnimeCrazy.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/AnimeCrazy.lsr",
       "policy": "動畫瘋",
@@ -320,7 +320,7 @@
       "matcher_count": 6
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Dazn.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Dazn.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Dazn.lsr",
       "policy": "Dazn",
@@ -330,7 +330,7 @@
       "matcher_count": 18
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Telegram.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Telegram.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Telegram.lsr",
       "policy": "Telegram",
@@ -340,7 +340,7 @@
       "matcher_count": 43
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Whatsapp.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Whatsapp.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Whatsapp.lsr",
       "policy": "Whatsapp",
@@ -350,7 +350,7 @@
       "matcher_count": 23
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Instagram.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Instagram.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Instagram.lsr",
       "policy": "Instagram",
@@ -360,7 +360,7 @@
       "matcher_count": 73
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Facebook.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Facebook.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Facebook.lsr",
       "policy": "Facebook",
@@ -370,7 +370,7 @@
       "matcher_count": 489
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Twitter.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Twitter.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Twitter.lsr",
       "policy": "Twitter",
@@ -380,7 +380,7 @@
       "matcher_count": 31
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Discord.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Discord.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Discord.lsr",
       "policy": "Discord",
@@ -390,7 +390,7 @@
       "matcher_count": 29
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/HBO.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/HBO.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/HBO.lsr",
       "policy": "HBO",
@@ -400,7 +400,7 @@
       "matcher_count": 88
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Google.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Google.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Google.lsr",
       "policy": "Google",
@@ -410,7 +410,7 @@
       "matcher_count": 681
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Microsoft.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Microsoft.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Microsoft.lsr",
       "policy": "Microsoft",
@@ -420,7 +420,7 @@
       "matcher_count": 645
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Steam.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Steam.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Steam.lsr",
       "policy": "Steam",
@@ -430,7 +430,7 @@
       "matcher_count": 52
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Paypal.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Paypal.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/Paypal.lsr",
       "policy": "Paypal",
@@ -440,7 +440,7 @@
       "matcher_count": 246
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/ChinaDirect.lsr",
+      "uri": "https://raw.githubusercontent.com/occkoko/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/ChinaDirect.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.5/ChinaDirect.lsr",
       "policy": "DIRECT",
@@ -625,7 +625,7 @@
     "ChinaDirect": 114705
   },
   "plugin_path": "release/Network_Diagnostics.plugin",
-  "plugin_sha256": "a56f52a4be6b7d89e59f235bdaab9e37c4f8259855c26b1f41d3730b7af47dbb",
+  "plugin_sha256": "6578b36a1421a959861e7d2a19bb8734acbc82e46b4e3e1e1649f61872066ee9",
   "service_roots": {
     "Spotify": [
       "spotify.com",

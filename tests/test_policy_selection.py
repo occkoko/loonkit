@@ -40,8 +40,10 @@ class PolicySelectionTests(unittest.TestCase):
         self.assertEqual(set(declarations), set(self.groups))
 
     def test_filters_isolate_manual_and_automatic_candidates(self):
-        for name in ("ALL_Filter", "Auto_Filter", "Fallback_Filter"):
-            self.assertEqual(self.filters[name], 'NameRegex, FilterKey = ".*"')
+        self.assertEqual(self.filters["ALL_Filter"], 'NameRegex, FilterKey = ".*"')
+        for name in ("Auto_Filter", "Fallback_Filter"):
+            self.assertIn("FilterKey =", self.filters[name])
+            self.assertIn("剩余", self.filters[name])
         self.assertTrue(self.groups["Proxy"].startswith("select,Auto,Fallback,ALL_Filter,"))
         self.assertTrue(self.groups["Auto"].startswith("url-test,Auto_Filter,"))
         self.assertTrue(self.groups["Fallback"].startswith("fallback,Fallback_Filter,"))
@@ -52,11 +54,10 @@ class PolicySelectionTests(unittest.TestCase):
             self.assertIn("ALL_Filter", self.groups[name], name)
 
     def test_native_probe_address_is_consistent(self):
-        probe = "http://www.bing.com"
+        probe = "http://cp.cloudflare.com/generate_204"
         self.assertEqual(self.general["proxy-test-url"], probe)
         for name in ("Auto", "Fallback"):
             self.assertIn("url = " + probe, self.groups[name])
-            self.assertNotIn("generate_204", self.groups[name])
         self.assertEqual(self.general["internet-test-url"],
                          "http://wifi.vivo.com.cn/generate_204")
         self.assertEqual(self.general["test-timeout"], "5")
@@ -69,12 +70,15 @@ class PolicySelectionTests(unittest.TestCase):
 
     def test_small_and_large_subscription_names_have_no_default_exclusions(self):
         # Static filter-regex regression, not an actual Loon network performance test.
+        info_nodes = ["剩余流量：120 GB", "套餐到期：2027-01-01", "官网：example.com", "香港 3x倍率"]
         for size in (1, 6, 120):
             nodes = [f"Airport-{(i % 3) + 1}-节点-{i}" for i in range(size)]
             for name in ("ALL_Filter", "Auto_Filter", "Fallback_Filter"):
-                pattern = self.filters[name].split('FilterKey = "', 1)[1].rstrip('"')
-                matched = [node for node in nodes if re.search(pattern, node)]
+                pattern = self.filters[name].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", "")
+                matched = [node for node in nodes if re.search(pattern, node, re.IGNORECASE)]
                 self.assertEqual(matched, nodes, (size, name))
+                if name != "ALL_Filter":
+                    self.assertEqual([node for node in info_nodes if re.search(pattern, node, re.IGNORECASE)], [], name)
         self.assertEqual(self.profile.splitlines()[0], "# LoonKit " + __import__("json").loads((ROOT / "build/release_spec.json").read_text())["stable_release_version"])
 
     def test_auto_prioritizes_latency_and_fallback_uses_order(self):
@@ -101,21 +105,20 @@ class PolicySelectionTests(unittest.TestCase):
 
     def test_dns_mode(self):
         self.assertEqual(self.general["domain-reject-mode"],"DNS")
-        self.assertEqual(self.general["dns-reject-mode"],"LOOPBACKIP")
+        self.assertEqual(self.general["dns-reject-mode"],"NoAnswer")
 
     def test_public_template_preserves_bing_and_independent_direct_probe(self):
-        bing = "http://www.bing.com"
-        self.assertEqual(self.general["proxy-test-url"], bing)
+        probe = "http://cp.cloudflare.com/generate_204"
+        self.assertEqual(self.general["proxy-test-url"], probe)
         for group in ("Auto", "Fallback"):
-            self.assertIn("url = " + bing, self.groups[group])
-            self.assertNotIn("generate_204", self.groups[group])
+            self.assertIn("url = " + probe, self.groups[group])
         self.assertEqual(self.general["internet-test-url"],
                          "http://wifi.vivo.com.cn/generate_204")
-        self.assertNotEqual(self.general["internet-test-url"], bing)
+        self.assertNotEqual(self.general["internet-test-url"], probe)
 
     def test_dns_transport_contract_requires_explicit_review(self):
         expected = {
-            "dns-server": "223.5.5.5,223.6.6.6",
+            "dns-server": "223.5.5.5,119.29.29.29,system",
             "doh-server": "https://dns.alidns.com/dns-query",
             "hijack-dns": "*:53",
             "ip-mode": "dual",
@@ -143,8 +146,8 @@ class PolicySelectionTests(unittest.TestCase):
         self.assertEqual(plugin.count(".plugin, enabled=true"), 1)
         for field in ("ALL_Filter", "Auto_Filter", "Fallback_Filter"):
             self.assertIn(field, nodes)
-        self.assertIn("http://www.bing.com", readme)
-        self.assertIn("http://www.bing.com", nodes)
+        self.assertIn("http://cp.cloudflare.com/generate_204", readme)
+        self.assertIn("http://cp.cloudflare.com/generate_204", nodes)
         self.assertIn("第一个可用节点", nodes)
         # Each navigation destination should own one task rather than repeat a setup checklist.
         self.assertIn("从空配置到可以使用", setup)
