@@ -2,15 +2,16 @@
 
 LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作为默认节点测速地址。公共配置不内置个人节点，也不预先按国家或名称锁定地区线路。
 
-## 三个节点池
+## 四个节点池
 
 | 筛选器 | 初始范围 | 使用方式 |
 | --- | --- | --- |
 | `ALL_Filter` | 全部节点 | 手动选路，保留完整候选 |
-| `Auto_Filter` | 全部节点 | `Auto` 定期测速，在候选中选择延迟最低的可用节点 |
-| `Fallback_Filter` | 全部节点 | `Fallback` 从候选列表中选择**第一个可用节点**，不是第二快的节点 |
+| `Auto_Filter` | 排除提示/倍率行 | `Auto` 定期测速，在候选中选择延迟最低的可用节点 |
+| `Fallback_Filter` | 排除提示/倍率行 | `Fallback` 从候选列表中选择**第一个可用节点**，不是第二快的节点 |
+| `AI_Filter` | 排除港澳台及提示行 | `AI-Auto` 定期测速，仅在非香港/台湾/澳门节点中选择延迟最低的可用节点 |
 
-`ALL_Filter` 默认为 `NameRegex, FilterKey = ".*"` 保留全部节点视图；`Auto_Filter` 与 `Fallback_Filter` 已通过负向前瞻正则排除常见的「剩余 / 流量 / 到期 / 官网 / 倍率」等订阅提示行，避免假节点进入自动测速与故障切换池。Loon 的节点测速结果也不能直接证明流媒体、AI 或游戏服务可用。
+`ALL_Filter` 默认为 `NameRegex, FilterKey = ".*"` 保留全部节点视图；`Auto_Filter` 与 `Fallback_Filter` 排除常见的「剩余 / 流量 / 到期 / 官网 / 倍率」等订阅提示行，`AI_Filter` 在此基础上额外排除香港、台湾与澳门节点，`AI`、`ChatGPT`、`Gemini`、`Claude` 四个策略组默认优先选用 `AI-Auto`。Loon 的节点测速结果也不能直接证明流媒体、AI 或游戏服务可用。
 
 ## 导入节点后建议设置
 
@@ -30,6 +31,7 @@ LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作�
 | `Auto url` | `http://cp.cloudflare.com/generate_204` | 自动选低延迟节点 |
 | `Auto interval` | 600 秒 | 自动测速周期 |
 | `Auto tolerance` | 60 毫秒 | 减少小幅抖动引起的反复切换 |
+| `AI-Auto url` | `http://cp.cloudflare.com/generate_204` | AI 地区池自动选低延迟非港澳台节点 |
 | `Fallback url` | `http://cp.cloudflare.com/generate_204` | 判断候选节点可达性 |
 | `Fallback interval` | 900 秒 | 故障切换检测周期 |
 | `Fallback max-timeout` | 2200 毫秒 | 超时节点视为不可用 |

@@ -32,6 +32,10 @@
     {
       "name": "Fallback_Filter",
       "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤)).*"
+    },
+    {
+      "name": "AI_Filter",
+      "pattern": "(?i)^(?!.*(剩余|流量|到期|过期|官网|网址|重置|套餐|倍率|说明|通知|客服|邮箱|过滤|香港|Hong\\s*Kong|🇭🇰|HKBN|HGC|WTT|PCCW|台湾|Taiwan|臺湾|台灣|臺灣|台北|新北|台中|高雄|HINET|CHT|🇹🇼|澳门|Macau|Macao|🇲🇴|(?:^|[^a-z])(?:hk|tw|mo)(?![a-z]))).*"
     }
   ],
   "groups": [
@@ -96,9 +100,24 @@
       "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Final.png"
     },
     {
+      "name": "AI-Auto",
+      "type": "url-test",
+      "members": [
+        "AI_Filter"
+      ],
+      "options": {
+        "url": "http://cp.cloudflare.com/generate_204",
+        "interval": 600,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AI.png"
+    },
+    {
       "name": "AI",
       "type": "select",
       "members": [
+        "AI-Auto",
+        "AI_Filter",
         "Proxy",
         "Auto",
         "Fallback",
@@ -111,6 +130,8 @@
       "name": "ChatGPT",
       "type": "select",
       "members": [
+        "AI-Auto",
+        "AI_Filter",
         "Proxy",
         "Auto",
         "Fallback",
@@ -123,6 +144,8 @@
       "name": "Gemini",
       "type": "select",
       "members": [
+        "AI-Auto",
+        "AI_Filter",
         "Proxy",
         "Auto",
         "Fallback",
@@ -135,6 +158,8 @@
       "name": "Claude",
       "type": "select",
       "members": [
+        "AI-Auto",
+        "AI_Filter",
         "Proxy",
         "Auto",
         "Fallback",

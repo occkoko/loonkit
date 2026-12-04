@@ -41,22 +41,25 @@ class PolicySelectionTests(unittest.TestCase):
 
     def test_filters_isolate_manual_and_automatic_candidates(self):
         self.assertEqual(self.filters["ALL_Filter"], 'NameRegex, FilterKey = ".*"')
-        for name in ("Auto_Filter", "Fallback_Filter"):
+        for name in ("Auto_Filter", "Fallback_Filter", "AI_Filter"):
             self.assertIn("FilterKey =", self.filters[name])
             self.assertIn("剩余", self.filters[name])
         self.assertTrue(self.groups["Proxy"].startswith("select,Auto,Fallback,ALL_Filter,"))
         self.assertTrue(self.groups["Auto"].startswith("url-test,Auto_Filter,"))
         self.assertTrue(self.groups["Fallback"].startswith("fallback,Fallback_Filter,"))
+        self.assertTrue(self.groups["AI-Auto"].startswith("url-test,AI_Filter,"))
+        for ai_group in ("AI", "ChatGPT", "Gemini", "Claude"):
+            self.assertTrue(self.groups[ai_group].startswith("select,AI-Auto,AI_Filter,"), ai_group)
         # All existing service selectors retain manual/auto/fallback access.
         for name in self.groups:
-            if name in ("Proxy", "Auto", "Fallback", "AdBlock", "Final"):
+            if name in ("Proxy", "Auto", "Fallback", "AI-Auto", "AdBlock", "Final"):
                 continue
             self.assertIn("ALL_Filter", self.groups[name], name)
 
     def test_native_probe_address_is_consistent(self):
         probe = "http://cp.cloudflare.com/generate_204"
         self.assertEqual(self.general["proxy-test-url"], probe)
-        for name in ("Auto", "Fallback"):
+        for name in ("Auto", "Fallback", "AI-Auto"):
             self.assertIn("url = " + probe, self.groups[name])
         self.assertEqual(self.general["internet-test-url"],
                          "http://wifi.vivo.com.cn/generate_204")
@@ -71,14 +74,19 @@ class PolicySelectionTests(unittest.TestCase):
     def test_small_and_large_subscription_names_have_no_default_exclusions(self):
         # Static filter-regex regression, not an actual Loon network performance test.
         info_nodes = ["剩余流量：120 GB", "套餐到期：2027-01-01", "官网：example.com", "香港 3x倍率"]
+        hk_tw_mo_nodes = ["HK 01", "HK01", "🇭🇰 香港-BGP", "TW 02", "TW02", "台湾家宽", "🇹🇼 Taiwan", "MO 01", "澳门节点"]
+        non_hk_tw_nodes = ["US 01", "US-Mobile 01", "Network-US 01", "Demo-JP 01", "🇯🇵 日本 01", "SG 新加坡 01", "UK London"]
         for size in (1, 6, 120):
             nodes = [f"Airport-{(i % 3) + 1}-节点-{i}" for i in range(size)]
-            for name in ("ALL_Filter", "Auto_Filter", "Fallback_Filter"):
+            for name in ("ALL_Filter", "Auto_Filter", "Fallback_Filter", "AI_Filter"):
                 pattern = self.filters[name].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", "")
                 matched = [node for node in nodes if re.search(pattern, node, re.IGNORECASE)]
                 self.assertEqual(matched, nodes, (size, name))
                 if name != "ALL_Filter":
                     self.assertEqual([node for node in info_nodes if re.search(pattern, node, re.IGNORECASE)], [], name)
+        ai_pattern = self.filters["AI_Filter"].split('FilterKey = "', 1)[1].rstrip('"').replace("(?i)", "")
+        self.assertEqual([n for n in hk_tw_mo_nodes if re.search(ai_pattern, n, re.IGNORECASE)], [])
+        self.assertEqual([n for n in non_hk_tw_nodes if re.search(ai_pattern, n, re.IGNORECASE)], non_hk_tw_nodes)
         self.assertEqual(self.profile.splitlines()[0], "# LoonKit " + __import__("json").loads((ROOT / "build/release_spec.json").read_text())["stable_release_version"])
 
     def test_auto_prioritizes_latency_and_fallback_uses_order(self):
