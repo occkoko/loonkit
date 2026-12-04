@@ -120,7 +120,7 @@ class PolicySelectionTests(unittest.TestCase):
             "hijack-dns": "*:53",
             "ip-mode": "dual",
             "ipv6-vif": "auto",
-            "disable-stun": "true",
+            "disable-stun": "false",
             "udp-fallback-mode": "REJECT",
             "allow-wifi-access": "false",
         }
@@ -174,7 +174,7 @@ class PolicySelectionTests(unittest.TestCase):
         self.assertIn("[插件定义文件](./release/Network_Diagnostics.plugin)", readme)
         self.assertIn("[诊断公共源码](./src/diagnostics/common.js)", readme)
         self.assertIn("Paypal 默认使用 `Proxy`", rules_doc)
-        self.assertIn("disable-stun = true", app)
+        self.assertIn("disable-stun = false", app)
         self.assertIn("udp-fallback-mode = REJECT", app)
 
     def test_dns_routes_and_plugin_are_unchanged_in_scope(self):

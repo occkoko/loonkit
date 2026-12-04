@@ -11,7 +11,7 @@ sni-sniffing = true
 skip-proxy = 127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,localhost,*.local,captive.apple.com
 bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
 real-ip = *.apple.com,*.icloud.com,dns.msftncsi.com,*.srv.nintendo.net,*.xboxlive.com
-disable-stun = true
+disable-stun = false
 udp-fallback-mode = REJECT
 domain-reject-mode = DNS
 dns-reject-mode = LOOPBACKIP
@@ -133,6 +133,18 @@ DOMAIN,copilot-proxy.githubusercontent.com,AI
 DOMAIN,copilot-telemetry-service.githubusercontent.com,AI
 DOMAIN,copilot-telemetry.githubusercontent.com,AI
 DOMAIN,copilot-workspace.githubnext.com,AI
+DOMAIN-SUFFIX,weixin.com,DIRECT
+DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+DOMAIN-SUFFIX,weixin.qq.com.cn,DIRECT
+DOMAIN-SUFFIX,weixin.com.cn,DIRECT
+DOMAIN-SUFFIX,qq.com.cn,DIRECT
+DOMAIN-SUFFIX,qpic.cn,DIRECT
+DOMAIN-SUFFIX,qlogo.cn,DIRECT
+DOMAIN-SUFFIX,servicewechat.com,DIRECT
+DOMAIN-SUFFIX,servicewechat.net,DIRECT
+DOMAIN-SUFFIX,wechat.com,DIRECT
+DOMAIN-SUFFIX,wechatapp.com,DIRECT
+DOMAIN-SUFFIX,we.chat,DIRECT
 GEOIP,CN,DIRECT,no-resolve
 FINAL,Final
 

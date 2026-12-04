@@ -11,7 +11,7 @@
     "skip-proxy": "127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,localhost,*.local,captive.apple.com",
     "bypass-tun": "10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32",
     "real-ip": "*.apple.com,*.icloud.com,dns.msftncsi.com,*.srv.nintendo.net,*.xboxlive.com",
-    "disable-stun": "true",
+    "disable-stun": "false",
     "udp-fallback-mode": "REJECT",
     "domain-reject-mode": "DNS",
     "dns-reject-mode": "LOOPBACKIP",
@@ -850,6 +850,78 @@
       "type": "DOMAIN",
       "value": "copilot-workspace.githubnext.com",
       "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "weixin.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "weixin.qq.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "weixin.qq.com.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "weixin.com.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "qq.com.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "qpic.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "qlogo.cn",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "servicewechat.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "servicewechat.net",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "wechat.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "wechatapp.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "we.chat",
+      "policy": "DIRECT",
       "flags": []
     },
     {

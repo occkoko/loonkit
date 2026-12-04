@@ -33,6 +33,6 @@ Loon 的托管配置决定配置文件从哪里更新，以及更新时如何处
 
 ## 与托管无关的运行配置
 
-现役主配置中的 `disable-stun = true` 与 `udp-fallback-mode = REJECT` 可能影响部分 UDP/STUN 场景；它们不是 DNS 查询回落，也不是全覆盖开关。遇到语音、实时连接或游戏问题，应结合 Loon 请求记录判断，再决定是否调整个人配置。
+现役主配置中的 `disable-stun = false` 允许 STUN 直连打洞，而 `udp-fallback-mode = REJECT` 仍可能影响部分 UDP 场景；它们不是 DNS 查询回落，也不是全覆盖开关。遇到语音、实时连接或游戏问题，应结合 Loon 请求记录判断，再决定是否调整个人配置。
 
 [返回 README](../README.md) · [初次导入](./SETUP_GUIDE.md) · [版本更新记录](./CHANGELOG.md)
