@@ -25,7 +25,7 @@ def inventory(root: Path = ROOT) -> dict:
     for profile_path in ("LoonKit.lcf", "beta/LoonKit.lcf"):
         path = root / profile_path
         if path.is_file():
-            for match in re.finditer(r"https://raw\.githubusercontent\.com/YohakuSama/loonkit/[a-f0-9]{40}/[A-Za-z0-9_./-]+", path.read_text(encoding="utf-8")):
+            for match in re.finditer(r"https://raw\.githubusercontent\.com/(?:YohakuSama|occkoko)/loonkit/[a-f0-9]{40}/[A-Za-z0-9_./-]+", path.read_text(encoding="utf-8")):
                 uri = URI.fullmatch(match.group())
                 if uri:
                     current.add(uri["path"])
