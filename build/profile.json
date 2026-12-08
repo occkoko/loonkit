@@ -1294,6 +1294,12 @@
     },
     {
       "type": "DOMAIN-SUFFIX",
+      "value": "wxsnsdythumb.wxs.qq.com",
+      "policy": "DIRECT",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
       "value": "qpic.cn",
       "policy": "DIRECT",
       "flags": []

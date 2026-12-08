@@ -2,6 +2,10 @@
 
 这里只说明更新后你会遇到的变化。需要排查旧版本时，查看[历史维护记录](./CHANGELOG_HISTORY.md)。
 
+## v7.0.18
+
+- 为微信访问的缩略图域名 `wxsnsdythumb.wxs.qq.com` 增加本地直连规则，优先于广告订阅。
+
 ## v7.0.17
 
 - 海外 AI 每 3 分钟按服务入口自动测速，Antigravity 的 Google 登录与模型接口默认跟随 AI。Final 默认直连。具体设置见[本版说明](./RELEASE_NOTES_v7.0.17.md)。

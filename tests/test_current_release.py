@@ -54,6 +54,13 @@ class CurrentRoutingTests(unittest.TestCase):
         for line in LOCAL_TRAE:
             self.assertLessEqual(local.count(line), 1)
 
+    def test_wechat_thumbnail_exception(self):
+        for host in ("wxsnsdythumb.wxs.qq.com", "cdn.wxsnsdythumb.wxs.qq.com",
+                     "mmsns.qpic.cn", "shmmsns.qpic.cn"):
+            with self.subTest(host=host):
+                self.assertEqual(self.router.match(host)["predicted_policy"], "DIRECT")
+        self.assertEqual(self.router.match("wxsnsdy.wxs.qq.com")["predicted_policy"], "AdBlock")
+
     def test_checksum_and_immutable_resources(self):
         result = check(ROOT)
         group_section = self.current.decode().split("[Proxy Group]\n", 1)[1].split("\n[", 1)[0]
