@@ -121,6 +121,7 @@
       "name": "Final",
       "type": "select",
       "members": [
+        "DIRECT",
         "Proxy",
         "Auto",
         "Fallback",
@@ -129,8 +130,7 @@
         "JP-Auto",
         "SG-Auto",
         "US-Auto",
-        "UK-Auto",
-        "DIRECT"
+        "UK-Auto"
       ],
       "options": {},
       "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Final.png"
@@ -227,9 +227,23 @@
       "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AI.png"
     },
     {
+      "name": "Antigravity-Auto",
+      "type": "url-test",
+      "members": [
+        "AI_Filter"
+      ],
+      "options": {
+        "url": "https://antigravity.google/",
+        "interval": 180,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AI.png"
+    },
+    {
       "name": "AI",
       "type": "select",
       "members": [
+        "Antigravity-Auto",
         "AI-Auto",
         "JP-Auto",
         "SG-Auto",
@@ -245,9 +259,23 @@
       "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/AI.png"
     },
     {
+      "name": "ChatGPT-Auto",
+      "type": "url-test",
+      "members": [
+        "AI_Filter"
+      ],
+      "options": {
+        "url": "https://chatgpt.com/",
+        "interval": 180,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/ChatGPT.png"
+    },
+    {
       "name": "ChatGPT",
       "type": "select",
       "members": [
+        "ChatGPT-Auto",
         "AI-Auto",
         "JP-Auto",
         "SG-Auto",
@@ -263,9 +291,23 @@
       "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/ChatGPT.png"
     },
     {
+      "name": "Gemini-Auto",
+      "type": "url-test",
+      "members": [
+        "AI_Filter"
+      ],
+      "options": {
+        "url": "https://gemini.google.com/",
+        "interval": 180,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Gemini.png"
+    },
+    {
       "name": "Gemini",
       "type": "select",
       "members": [
+        "Gemini-Auto",
         "AI-Auto",
         "JP-Auto",
         "SG-Auto",
@@ -281,9 +323,23 @@
       "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Gemini.png"
     },
     {
+      "name": "Claude-Auto",
+      "type": "url-test",
+      "members": [
+        "AI_Filter"
+      ],
+      "options": {
+        "url": "https://claude.ai/",
+        "interval": 180,
+        "tolerance": 60
+      },
+      "icon": "https://raw.githubusercontent.com/occkoko/loonkit/d82214d057b27a68d6b9c07c61fb126a69adc903/icons/Claude.png"
+    },
+    {
       "name": "Claude",
       "type": "select",
       "members": [
+        "Claude-Auto",
         "AI-Auto",
         "JP-Auto",
         "SG-Auto",
@@ -321,6 +377,7 @@
       "type": "select",
       "members": [
         "Proxy",
+        "AI",
         "Auto",
         "Fallback",
         "HK-Auto",
@@ -1148,6 +1205,18 @@
     {
       "type": "DOMAIN",
       "value": "trae-api-us.mchost.guru",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "accounts.google.com",
+      "policy": "AI",
+      "flags": []
+    },
+    {
+      "type": "DOMAIN",
+      "value": "oauth2.googleapis.com",
       "policy": "AI",
       "flags": []
     },

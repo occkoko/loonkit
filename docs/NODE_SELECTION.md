@@ -1,11 +1,12 @@
 # 节点选择与自动故障切换
 
-LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作为默认节点测速地址。公共配置不内置个人节点，但提供按国家/地区关键字自动筛选的节点池与高倍率防呆过滤，方便导入订阅后开箱即用。
+LoonKit 的通用节点池使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作为默认节点测速地址。公共配置不内置个人节点，但提供按国家/地区关键字自动筛选的节点池与高倍率防呆过滤，方便导入订阅后开箱即用。
 
 ## 节点池与地区自动池
 
 | 筛选器 / 自动池 | 初始范围 | 使用方式 |
 | --- | --- | --- |
+| `Antigravity-Auto`、`ChatGPT-Auto`、`Gemini-Auto`、`Claude-Auto` | AI_Filter 中的订阅节点 | 每 3 分钟分别访问各服务 HTTPS 入口测速，对应服务默认自动选路 |
 | `ALL_Filter` | 全部节点 | 手动选路，保留完整节点视图（含高倍率与特殊节点） |
 | `Auto_Filter` | 排除提示/高倍率行 | `Auto` 定期测速，在候选中选择延迟最低的可用节点 |
 | `Fallback_Filter` | 排除提示/高倍率行 | `Fallback` 从候选列表中选择**第一个可用节点**，不是第二快的节点 |
@@ -15,7 +16,7 @@ LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作�
 | `SG-Auto` (`SG_Filter`) | 新加坡节点（排除提示/高倍率） | 新加坡自动优选，可供日常代理与 AI/流媒体切换 |
 | `US-Auto` (`US_Filter`) | 美国节点（排除提示/高倍率） | 美国自动优选，可供 AI、流媒体与 PayPal 切换 |
 | `UK-Auto` (`UK_Filter`) | 英国节点（排除提示/高倍率） | 英国自动优选，`BBC` 默认优先使用 |
-| `AI-Auto` (`AI_Filter`) | 仅限日/新/韩/美/英/德/加/澳/法/荷等主流 AI 可用国家（排除港澳台、俄罗斯等屏蔽区及提示/高倍率行） | `AI`、`ChatGPT`、`Gemini`、`Claude` 与 `TikTok` 默认优先使用 |
+| `AI-Auto` (`AI_Filter`) | 仅限日/新/韩/美/英/德/加/澳/法/荷等主流 AI 可用国家（排除港澳台、俄罗斯等屏蔽区及提示/高倍率行） | TikTok 默认使用，AI 专用组可手动选择 |
 
 `ALL_Filter` 默认为 `NameRegex, FilterKey = ".*"` 保留全部节点视图；`Auto_Filter`、`Fallback_Filter` 与各地区滤波器均排除「剩余 / 流量 / 到期 / 官网 / 倍率 / Traffic / Expire / Reset」等订阅提示行以及 `1.5x` 及以上、`\d+x`、`高倍` 等高倍率标识，避免自动测速误选高倍率节点；`AI_Filter` 采用主流 AI 可用国家白名单（日本、新加坡、韩国、美国、英国、德国、加拿大、澳大利亚、法国、荷兰及瑞士/爱尔兰/北欧/意西等）并排除香港、台湾、澳门与俄罗斯等不支持地区，避免因俄罗斯等节点延迟较低而被自动选中。注意 Loon 的 `url-test`（`Auto`）应直接测速实体节点池（`Auto_Filter`），不应在 `url-test` 内再嵌套 `HK-Auto`、`JP-Auto` 等子 `url-test` 组；需要按国家单独固定或手动切换时，直接在 `Proxy`（`select` 组）或对应服务组选 `HK-Auto`～`UK-Auto` 即可。Loon 的节点测速结果也不能直接证明流媒体、AI 或游戏服务可用，例如部分小机场若不含英国或台湾节点，需在对应策略组改选其他可用地区或节点。
 
@@ -44,6 +45,6 @@ LoonKit 使用 **Cloudflare 204 (`http://cp.cloudflare.com/generate_204`)** 作�
 | `test-timeout` | 3 秒 | 原生测速超时 |
 | `internet-test-url` | `http://wifi.vivo.com.cn/generate_204` | 直连互联网检测，**不用于上述节点测速** |
 
-节点测速仅验证当前出口对 204 探测端点的连通性与延迟；若某条线路延迟很低但目标应用仍无法访问，检查该应用的单独策略与节点，而不是自动改为直连。
+节点测速仅验证当前出口到对应探测地址的连通性与延迟；若某条线路延迟很低但目标应用仍无法访问，检查该应用的单独策略与节点，而不是自动改为直连。
 
 参考：[Loon 节点筛选](https://nsloon.app/docs/Node/nodefilter/) · [Loon 策略组](https://nsloon.app/docs/Policy/policygroup/) · [DNS 设置](./DNS_PRIVACY.md)

@@ -52,9 +52,14 @@ class PolicySelectionTests(unittest.TestCase):
         self.assertTrue(self.groups["Fallback"].startswith("fallback,Fallback_Filter,"))
         for code in ("HK", "TW", "JP", "SG", "US", "UK", "AI"):
             self.assertTrue(self.groups[code + "-Auto"].startswith("url-test," + code + "_Filter,"), code)
-        for ai_group in ("AI", "ChatGPT", "Gemini", "Claude"):
-            self.assertTrue(self.groups[ai_group].startswith(
-                "select,AI-Auto,JP-Auto,SG-Auto,US-Auto,UK-Auto,AI_Filter,"), ai_group)
+        ai_pools = {"AI": ("Antigravity-Auto", "antigravity.google"),
+                    "ChatGPT": ("ChatGPT-Auto", "chatgpt.com"),
+                    "Gemini": ("Gemini-Auto", "gemini.google.com"),
+                    "Claude": ("Claude-Auto", "claude.ai")}
+        for service, (pool, host) in ai_pools.items():
+            self.assertTrue(self.groups[service].startswith("select," + pool + ","))
+            self.assertTrue(self.groups[pool].startswith(
+                f"url-test,AI_Filter,url = https://{host}/,interval = 180,"))
         self.assertTrue(self.groups["TikTok"].startswith("select,AI-Auto,"))
         self.assertTrue(self.groups["動畫瘋"].startswith("select,TW-Auto,"))
         self.assertTrue(self.groups["Abema"].startswith("select,JP-Auto,"))
@@ -64,9 +69,20 @@ class PolicySelectionTests(unittest.TestCase):
         # All existing service selectors retain manual/auto/fallback access.
         auto_groups = {"Proxy", "Auto", "Fallback", "AI-Auto", "AdBlock", "Final", *region_pools}
         for name in self.groups:
-            if name in auto_groups:
+            if name in auto_groups or self.groups[name].startswith("url-test,"):
                 continue
             self.assertIn("ALL_Filter", self.groups[name], name)
+
+    def test_direct_fallback_and_google_auth_defaults(self):
+        self.assertTrue(self.groups["Final"].startswith("select,DIRECT,"))
+        rules = get_section(self.profile, "Rule").splitlines()
+        for host in ("accounts.google.com", "oauth2.googleapis.com"):
+            self.assertIn(f"DOMAIN,{host},AI", rules)
+
+    def test_google_can_follow_the_antigravity_ai_selector(self):
+        members = self.groups["Google"].split(",")
+        self.assertEqual(members[:2], ["select", "Proxy"])
+        self.assertIn("AI", members[2:])
 
     def test_native_probe_address_is_consistent(self):
         probe = "http://cp.cloudflare.com/generate_204"
